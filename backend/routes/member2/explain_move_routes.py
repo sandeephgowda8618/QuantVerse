@@ -41,7 +41,7 @@ class ExplainMoveResponse(BaseModel):
     timestamp: str
 
 # Router setup
-router = APIRouter(prefix="/member2", tags=["Member2-ExplainMove"])
+router = APIRouter(tags=["Member2-ExplainMove"])
 
 # Initialize service
 move_service = ExplainMoveService()

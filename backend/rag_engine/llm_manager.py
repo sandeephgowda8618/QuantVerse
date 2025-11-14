@@ -495,3 +495,103 @@ class LLMManager:
             str: Detected intent ('core_risk', 'options_flow', 'market_move', 'macro_gap')
         """
         return IntentRouter.detect_intent(user_query)
+<<<<<<< HEAD
+=======
+    
+    async def generate_multi_agent_synthesis(
+        self,
+        user_query: str,
+        agent_outputs: List[Dict[str, Any]],
+        **kwargs
+    ) -> str:
+        """
+        Generate a conversational synthesis from multiple agent outputs
+        
+        Args:
+            user_query: Original user question
+            agent_outputs: List of agent results with findings, evidence, etc.
+            **kwargs: Additional generation parameters
+            
+        Returns:
+            str: Natural, conversational summary combining all agent insights
+        """
+        if not self.is_ready:
+            raise Exception("LLM Manager not ready. Please initialize first.")
+        
+        logger.info(f"[LLM] Generating multi-agent synthesis for {len(agent_outputs)} agent outputs")
+        
+        # Build synthesis prompt
+        synthesis_prompt = self._build_synthesis_prompt(user_query, agent_outputs)
+        
+        # Generate conversational response
+        response = await self.generate(synthesis_prompt, **kwargs)
+        
+        logger.info("[LLM] Multi-agent synthesis completed")
+        return response
+    
+    def _build_synthesis_prompt(self, user_query: str, agent_outputs: List[Dict[str, Any]]) -> str:
+        """Build synthesis prompt from agent outputs"""
+        
+        # System prompt for synthesis
+        system_section = """You are a financial advisor providing clear, actionable analysis.
+Your job is to synthesize insights from multiple specialized agents into one cohesive, conversational answer.
+
+GUIDELINES:
+- Be conversational and natural, not robotic
+- Prioritize the most relevant and confident findings
+- If agents disagree, acknowledge and explain the conflicting views
+- Always include specific numbers, prices, and metrics when available
+- End with practical recommendations or "what to watch"
+- Don't repeat agent names, just present unified insights"""
+        
+        # Build agent findings section
+        agent_section = "AGENT FINDINGS:\n\n"
+        
+        for i, agent in enumerate(agent_outputs, 1):
+            agent_name = agent.get('agent_name', f'Agent {i}')
+            key_finding = agent.get('key_finding', 'No key finding')
+            confidence = agent.get('confidence', 0)
+            
+            # Add metrics if available
+            metrics = agent.get('metrics', {})
+            metrics_text = ""
+            if metrics:
+                metrics_items = []
+                for key, value in metrics.items():
+                    if isinstance(value, (int, float)):
+                        metrics_items.append(f"{key}: {value}")
+                    else:
+                        metrics_items.append(f"{key}: {value}")
+                if metrics_items:
+                    metrics_text = f" (Metrics: {', '.join(metrics_items)})"
+            
+            agent_section += f"{i}. **{agent_name}** (Confidence: {confidence:.1f})\n"
+            agent_section += f"   Finding: {key_finding}{metrics_text}\n"
+            
+            # Add evidence if available
+            evidence = agent.get('evidence', [])
+            if evidence and len(evidence) > 0:
+                # Show most relevant evidence
+                top_evidence = evidence[0] if isinstance(evidence, list) else str(evidence)
+                agent_section += f"   Evidence: {str(top_evidence)[:200]}...\n"
+            
+            agent_section += "\n"
+        
+        # Build user query section
+        query_section = f"\nUSER QUESTION: {user_query}\n"
+        
+        # Build final prompt
+        final_prompt = f"{system_section}\n\n{agent_section}{query_section}\n"
+        final_prompt += """
+TASK: Provide a natural, conversational answer that synthesizes these agent findings. 
+Focus on what's most important for answering the user's question. Include specific numbers and data points.
+Structure as:
+1. Direct answer to the question
+2. Key supporting evidence with numbers
+3. Any important context or warnings
+4. What to monitor next
+
+Response:"""
+        
+        return final_prompt
+>>>>>>> 47105f3 (Rag_implimentation)

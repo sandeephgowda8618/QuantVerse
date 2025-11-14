@@ -7,20 +7,28 @@ import asyncio
 import logging
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
+# Remove frontend-specific imports
+# from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from .config.settings import settings
 from .db.postgres_handler import PostgresHandler
 from .rag_engine.llm_manager import LLMManager
-from .routes import (
-    chat_routes,
-    risk_routes
-)
-# Member routes
+
+# Essential CLI routes only
+from .routes import risk_routes
+
+# Main orchestrator for CLI
+from .routes.urisk_routes import router as urisk_router
+
+# Member routes (can be accessed individually via CLI)  
 from .routes.member1 import options_flow_routes
-from .routes.member2 import explain_move_routes  
+from .routes.member2 import explain_move_routes
 from .routes.member3 import macro_gap_routes
+
+# Orchestrator imports
+from .langgraph.orchestrator import uRISKOrchestrator
+from .langgraph.schema import AnalyzeRequest, UnifiedResponse
 
 # Configure logging
 logging.basicConfig(
@@ -32,6 +40,7 @@ logger = logging.getLogger(__name__)
 # Global database handler and LLM manager
 db_handler = PostgresHandler()
 llm_manager = None
+orchestrator = None
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -95,26 +104,22 @@ async def test_database_connection():
 
 # Create FastAPI app
 app = FastAPI(
-    title="uRISK - Unified Risk Intelligence API",
-    description="Local RAG + ML risk monitoring assistant",
+    title="uRISK - CLI Backend API", 
+    description="Backend API for uRISK Terminal CLI - Financial Intelligence System",
     version="1.0.0",
     lifespan=lifespan
 )
 
-# Configure CORS
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],  # React frontend
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+# CLI-only application - no CORS needed
+# Removed CORS middleware as we're implementing terminal CLI interface only
 
-# Mount core routes
-app.include_router(chat_routes.router, prefix="/chat", tags=["Chat"])
+# Essential CLI routes only - core functionality
 app.include_router(risk_routes.router, prefix="", tags=["Risk"])
 
-# Mount member routes
+# Core orchestrator endpoint - main CLI interface
+app.include_router(urisk_router, prefix="/urisk", tags=["uRISK Multi-Agent"])
+
+# Individual member routes (optional CLI access)
 app.include_router(options_flow_routes.router, prefix="/member1", tags=["Member 1 - Options Flow"])
 app.include_router(explain_move_routes.router, prefix="/member2", tags=["Member 2 - Move Explainer"])
 app.include_router(macro_gap_routes.router, prefix="/member3", tags=["Member 3 - Macro Gap"])

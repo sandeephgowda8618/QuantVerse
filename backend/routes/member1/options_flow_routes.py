@@ -38,7 +38,7 @@ class OptionsFlowResponse(BaseModel):
     timestamp: str
 
 # Router setup
-router = APIRouter(prefix="/member1", tags=["Member1-OptionsFlow"])
+router = APIRouter(tags=["Member1-OptionsFlow"])
 
 # Initialize service
 options_service = OptionsFlowService()

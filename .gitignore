@@ -2,20 +2,19 @@
 # Comprehensive .gitignore for Financial AI/ML RAG System
 
 # ===================================
-# ENVIRONMENT & SECRETS
+# EXTRA SECURITY (Secrets & AI)
 # ===================================
-.env
-venv/
-env/
-ENV/
-.venv/
-.env.*
-!.env.example
-*.pem
-*.key
-*.p12
-config/secrets.json
-config/api_keys.json
+*.env.local
+*.env.production
+*.env.staging
+*.env.dev
+
+test/**/secrets.*
+test/**/api_keys.*
+
+.llm_cache/
+.agent_cache/
+.prompt_cache
 
 # ===================================
 # PYTHON

@@ -10,11 +10,53 @@ from datetime import datetime
 from ..services.member1.options_flow_service import OptionsFlowService
 from ..services.member2.explain_move_service import ExplainMoveService
 from ..services.member3.macro_gap_service import MacroGapService
+<<<<<<< HEAD
 from ..rag_engine.llm_manager import LLMManager
+=======
+>>>>>>> 47105f3 (Rag_implimentation)
 from ..db.postgres_handler import PostgresHandler
 
 logger = logging.getLogger(__name__)
 
+<<<<<<< HEAD
+=======
+class MockLLMManager:
+    """Mock LLM Manager for testing when Ollama is not available"""
+    async def generate(self, prompt: str, system_prompt: str = "") -> str:
+        return f"""{{
+            "analysis": "Historical risk analysis based on database patterns",
+            "confidence": 0.75,
+            "evidence_quality": "sufficient",
+            "historical_patterns": ["market volatility patterns", "sector risk factors"],
+            "data_limitations": "Analysis based on available historical data"
+        }}"""
+
+class MockDatabase:
+    """Mock database for testing when database is not available"""
+    async def execute_query(self, query: str, params: tuple = ()):
+        # Return mock data for testing
+        if "anomalies" in query:
+            return [
+                {
+                    'anomaly_type': 'volume_spike',
+                    'severity': 'HIGH', 
+                    'description': 'Mock volume spike for testing',
+                    'detected_at': '2024-11-14T15:00:00Z',
+                    'confidence_score': 0.85
+                }
+            ]
+        elif "market_prices" in query:
+            return [
+                {
+                    'price': 150.0,
+                    'volume': 1000000,
+                    'price_change_pct': 1.5,
+                    'timestamp': '2024-11-14T15:30:00Z'
+                }
+            ]
+        return []
+
+>>>>>>> 47105f3 (Rag_implimentation)
 class BaseRAGLayer:
     """
     Stage 1: Database-powered RAG layer
@@ -25,11 +67,44 @@ class BaseRAGLayer:
         self.options_service = OptionsFlowService()
         self.move_service = ExplainMoveService()
         self.macro_service = MacroGapService()
+<<<<<<< HEAD
         self.llm_manager = LLMManager()
+=======
+        self.llm_manager = None  # Will be initialized asynchronously
+>>>>>>> 47105f3 (Rag_implimentation)
         self.db = PostgresHandler()
         
         logger.info("BaseRAGLayer initialized with all 4 LLM modules")
     
+<<<<<<< HEAD
+=======
+    async def _ensure_llm_initialized(self):
+        """Ensure LLM Manager is properly initialized"""
+        if self.llm_manager is None:
+            try:
+                from ..rag_engine.llm_manager import LLMManager
+                self.llm_manager = await LLMManager.initialize()
+                logger.info("LLM Manager initialized successfully")
+            except Exception as e:
+                logger.error(f"Failed to initialize LLM Manager: {e}")
+                # Create a mock LLM manager for testing
+                self.llm_manager = MockLLMManager()
+                logger.info("Using Mock LLM Manager for testing")
+        return self.llm_manager
+        logger.info("BaseRAGLayer initialized with all 4 LLM modules")
+    
+    async def _ensure_llm_ready(self):
+        """Ensure LLM Manager is initialized"""
+        if self.llm_manager is None:
+            try:
+                from ..rag_engine.llm_manager import LLMManager
+                self.llm_manager = await LLMManager.initialize()
+            except Exception as e:
+                logger.warning(f"LLM Manager initialization failed: {e}")
+                # Create a mock LLM manager for testing
+                self.llm_manager = MockLLMManager()
+    
+>>>>>>> 47105f3 (Rag_implimentation)
     async def route_query(self, query: str, ticker: Optional[str] = None, 
                          timestamp: Optional[datetime] = None) -> Dict[str, str]:
         """
@@ -120,6 +195,7 @@ class BaseRAGLayer:
             # Execute Risk Assessment if routed
             if routing.get('risk', False):
                 try:
+<<<<<<< HEAD
                     # Create risk assessment using existing chat-style approach
                     system_prompt = """You are a financial risk analyst AI assistant. 
                     Analyze the user's question and provide helpful insights about financial risks, 
@@ -128,6 +204,31 @@ class BaseRAGLayer:
                     
                     llm_response = await self.llm_manager.generate(
                         prompt=f"Risk assessment for {ticker}: {query}",
+=======
+                    # Ensure LLM is initialized
+                    llm_manager = await self._ensure_llm_initialized()
+                    
+                    # Create risk assessment using existing chat-style approach with strict DB-only prompt
+                    system_prompt = """STAGE 1: DATABASE RAG ANALYSIS ONLY - RISK ASSESSMENT
+                    
+                    CRITICAL BEHAVIORAL CONTROLS:
+                    - You must rely STRICTLY on historical database evidence and general financial knowledge
+                    - Do NOT mention current market prices, live data, or real-time conditions
+                    - If historical evidence is insufficient, explicitly state "Limited historical data available"
+                    - Base analysis ONLY on patterns, past events, and documented risk factors
+                    - Acknowledge data limitations rather than speculate
+                    
+                    RESPONSE REQUIREMENTS:
+                    - Provide historical risk pattern analysis
+                    - Include confidence level based on evidence quality
+                    - Mention specific time periods or historical events when relevant
+                    - Flag any knowledge gaps or data limitations
+                    
+                    You are analyzing HISTORICAL RISK PATTERNS for investment decision support."""
+                    
+                    llm_response = await llm_manager.generate(
+                        prompt=f"HISTORICAL RISK ANALYSIS for {ticker}: {query}\n\nAnalyze based on documented risk factors, past volatility patterns, historical events, and sector-specific risks. Do not reference current market conditions.",
+>>>>>>> 47105f3 (Rag_implimentation)
                         system_prompt=system_prompt
                     )
                     

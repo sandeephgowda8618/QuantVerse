@@ -54,7 +54,7 @@ class MacroGapResponse(BaseModel):
     timestamp: str
 
 # Router setup
-router = APIRouter(prefix="/member3", tags=["Member3-MacroGap"])
+router = APIRouter(tags=["Member3-MacroGap"])
 
 # Initialize service
 gap_service = MacroGapService()
