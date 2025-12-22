@@ -1,5 +1,4 @@
-"""
-Perplexity Provider - Structured fundamentals data
+"""Perplexity Provider - Structured fundamentals data
 Based on working curl example from .env.backup
 """
 
