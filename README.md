@@ -7,7 +7,7 @@ QuantVerse uRISK delivers advanced institutional financial intelligence by combi
 
 ## System Architecture
 
-![uRISK End-to-End Architecture & Agent Pipeline](docs/image/uRISK_End-to-End_Architecture__.png)
+![uRISK End-to-End Architecture & Agent Pipeline](docs/image/uRISK_End-to-End_Architecture_&_Agent_Pipeline.png)
 
 - **User Interfaces:** Terminal CLI (web dashboard removed in CLI-only version)
 - **LangGraph Orchestrator:** Supervisor → Fusion → Narrative (Llama 3.1)
