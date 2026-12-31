@@ -80,3 +80,49 @@ CREATE TABLE IF NOT EXISTS evaluations (
     run_at   timestamptz NOT NULL DEFAULT now(),
     result   jsonb NOT NULL
 );
+
+-- Company results as first reported. A row is usable from filed_at, never before.
+CREATE TABLE IF NOT EXISTS results (
+    ticker      text NOT NULL REFERENCES assets,
+    metric      text NOT NULL CHECK (metric IN ('revenue', 'net_income', 'eps')),
+    period      text NOT NULL CHECK (period IN ('quarter', 'year')),
+    period_end  date NOT NULL,
+    value       double precision NOT NULL,
+    filed_at    timestamptz NOT NULL,
+    filing_id   text NOT NULL,
+    PRIMARY KEY (ticker, metric, period, period_end)
+);
+
+-- Every answer with its full trace. Rows sharing a conversation give follow-up questions their context.
+CREATE TABLE IF NOT EXISTS answers (
+    id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    conversation  uuid NOT NULL,
+    question      text NOT NULL,
+    context       text NOT NULL,
+    answer        jsonb NOT NULL,
+    created_at    timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS answers_conversation ON answers (conversation, created_at);
+
+-- The background worker's queue: one row per day and kind of job.
+CREATE TABLE IF NOT EXISTS jobs (
+    id           bigserial PRIMARY KEY,
+    day          date NOT NULL,
+    step         integer NOT NULL,
+    kind         text NOT NULL,
+    status       text NOT NULL DEFAULT 'queued' CHECK (status IN ('queued', 'running', 'done', 'skipped', 'failed')),
+    tries        integer NOT NULL DEFAULT 0,
+    worker       text,
+    run_after    timestamptz NOT NULL DEFAULT now(),
+    lease_until  timestamptz,
+    started      timestamptz,
+    finished     timestamptz,
+    result       jsonb,
+    detail       text,
+    UNIQUE (day, kind)
+);
+
+CREATE TABLE IF NOT EXISTS briefs (
+    day     date PRIMARY KEY,
+    result  jsonb NOT NULL
+);

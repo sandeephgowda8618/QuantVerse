@@ -10,8 +10,11 @@ using only what was public by that day's close.
 | Macro Gap | How might the next session open, given the releases due before the bell? |
 | Risk | How risky is this ticker compared with its own past, and what is driving it? |
 
-**Ask** answers questions in plain words. Code computes every number; a local model only phrases the answer, and any
-sentence whose numbers or citations don't hold up is thrown away.
+**Ask** answers questions in plain words, including comparisons, company results and follow-ups. Code computes every number;
+local models decide what else to look up and phrase the answer. A sentence whose numbers or citations don't hold up is
+thrown away.
+
+**The morning brief** scans all 50 tickers and explains the few that were far from their own normal.
 
 ## Run it
 
@@ -31,8 +34,10 @@ For everything (50 tickers, 2007 to today, options 2008 to 2025):
 ```sh
 git clone --depth 1 https://github.com/anahatsingh-ui/options-dataset-hist data/raw/options   # 2.9 GB
 ollama pull llama3.1 && ollama pull nomic-embed-text
+ollama pull qwen3:4b && ollama pull qwen2.5:7b  # optional: only for the full agent team
 .venv/bin/python -m quantverse load             # a few minutes; safe to stop and rerun
 .venv/bin/python -m quantverse evaluate
+.venv/bin/python -m quantverse worker           # refresh after each session; or: docker compose up -d
 ```
 
 ## How it fits together
@@ -44,14 +49,52 @@ Yahoo, SEC EDGAR, FRED, Federal Reserve, GDELT      option chains (53.4M rows, P
                              |
                     Replay (one day, one cutoff)
                              |
-          options · moves · gaps · risk  ->  Ask (LangGraph + Ollama)
+     options · moves · gaps · risk · brief  ->  Ask (LangGraph + Ollama)
                              |
-                          FastAPI
+              FastAPI, and a worker with a Postgres job queue
 ```
 
 - `quantverse/replay.py` is the only way services read market data, and it stops at the replay day's 4 pm close.
   A test deletes all later data and checks that no answer changes.
-- `quantverse/ingest/` loads data, `services/` holds the four services, `ai/` search and Ask, `evaluate/` the checks below.
+- `quantverse/ingest/` loads data, `services/` holds the services, `ai/` search and Ask, `evaluate/` the checks below.
+- `quantverse/worker.py` refreshes the data, checks it and writes the brief. Jobs are claimed for a limited time, so one
+  whose worker dies is picked up again.
+
+## How Ask works
+
+```
+plan -> lookups in parallel -> collect -> lead -> lookups -> write -> code check -> answer
+```
+
+- Code reads tickers and dates from the question, plans the lookups and does every comparison.
+- The **lead** agent reads the findings and may send the team back for a day they just revealed. "How did Coca-Cola do on
+  SPY's worst day of 2016?" can't be planned in advance.
+- The **writer** phrases the answer. Code then rejects any sentence with a number that isn't in its sources, or with trading advice.
+- News and filings are quoted as information. Lines that look like instructions are cut out first.
+- Every answer is stored with its steps, models and timings, and `POST /v1/ask/stream` shows them live.
+
+A **full team** also exists (`"full_team": true`): a model as planner, specialists that choose their own tools, and a skeptic
+on a different model that can send a draft back. It is off by default because of the results below.
+
+### Does adding agents help?
+
+130 questions with answers taken straight from the database by SQL. Half were used while building. These are the scores on
+the other half, run once:
+
+| Version | Correct, of 65 | Multi-step, of 9 | Typical time |
+|---|---|---|---|
+| First version: one fixed path | 31 | 0 | 11.1 s |
+| New tools, one writer | 53 | 1 | 5.9 s |
+| **Default: the same, plus the lead** | **59** | **7** | **6.1 s** |
+| Full team | 58 | 6 | 30.8 s |
+| Full team without the skeptic | 60 | 8 | 20.3 s |
+
+- Better tools gave most of the gain, and the lead solved the questions that need two steps. The larger teams land
+  within one question of it, which is noise, and take three to five times as long. So the default is the small one.
+- While building, the skeptic objected to 29 of 56 drafts, mostly wrongly.
+- The questions are templated, so real ones will be harder. A gap of one or two questions means nothing.
+- Grading is strict and by code. Three of the default's six misses are arguable, such as answering "Apple fell 50%?" with
+  "the data does not show Apple falling 50%".
 
 ## How good is it?
 
@@ -62,6 +105,9 @@ Measured by `quantverse evaluate`, with thresholds set beforehand. Weak results 
 | Risk: losses beyond the 5% limit, 50 tickers | 5.05% of days (1.12% for the 1% limit) |
 | Gaps: odds of a large gap, against always quoting the usual rate, 2012–2025 | 11.5% less error; 9.0% on release days |
 | Gaps: range meant to hold 80% of opens | held 80.9% |
+| Gaps: boosted trees instead, tried on 2012–2022 | worse, so not used |
+| Volatility over the next 20 sessions, against assuming the last 20 repeat | 41% less error for ETFs (from option prices), 40% for stocks (from past swings). Method chosen on 2012–2022, tested once on 2023–2025 |
+| Search: newest filing of the right kind in the top 4 | 100% of 120 searches. A reranking model cut it to 43%, so it was removed |
 | Gaps: direction | **no better than the usual rate** |
 | Moves: 30 well-known days chosen by hand | 30 matched. These are easy, famous cases |
 | Moves: earnings as top cause | 59% of big stock-specific days, 0.6% of calm days |
@@ -69,7 +115,9 @@ Measured by `quantverse evaluate`, with thresholds set beforehand. Weak results 
 
 ## Limits
 
-- Option chains cover SPY, QQQ and IWM. The dataset is a mirror; the original went offline in 2026.
+- Past option chains cover SPY, QQQ and IWM to December 2025. The dataset is a mirror; the original went offline in 2026.
+  The worker collects chains for those and 36 stocks from the day it first runs; saying what is unusual takes 80 days of them.
+- The AI knows what was filed and the reported revenue, profit and earnings per share, but not the text inside filings.
 - Prices are daily, so moves inside a day are not separated. Yahoo prices are for personal use.
 - A matching time shows what could have caused a move, not what did.
 - Headlines load per ticker and day (`POST /v1/news/{ticker}`), from GDELT since 2017 or Alpaca with a free key.

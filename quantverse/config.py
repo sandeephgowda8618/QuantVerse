@@ -10,8 +10,14 @@ class Settings(BaseSettings):
     database_url: str = "postgresql://quantverse:quantverse@127.0.0.1:5433/quantverse"
     data_dir: Path = Path("data")
     ollama_url: str = "http://127.0.0.1:11434"
-    llm_model: str = "llama3.1"
     embed_model: str = "nomic-embed-text"
+    # One model per role. Ask uses the lead and the writer; the rest only run when their role is switched on.
+    planner_model: str = "qwen3:4b"
+    lead_model: str = "llama3.1"
+    specialist_model: str = "llama3.1"
+    writer_model: str = "llama3.1"
+    skeptic_model: str = "qwen2.5:7b"
+    sentiment_model: str = "Xenova/finbert"      # small, runs inside the app
     alpaca_api_key: str = ""
     alpaca_secret_key: str = ""
     sec_contact: str = ""

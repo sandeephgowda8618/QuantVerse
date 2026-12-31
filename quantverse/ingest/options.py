@@ -22,7 +22,10 @@ def _at_maturity(curve: pd.DataFrame, target: int) -> pd.Series:
         if len(g) == 0 or g.dte.min() > target * 1.5 or g.dte.max() < target * 0.6:
             return np.nan
         return float(np.interp(target, g.dte, g.value))
-    return curve.dropna().sort_values("dte").groupby("date")[["dte", "value"]].apply(one)
+    curve = curve.dropna()
+    if curve.empty:
+        return pd.Series(dtype=float)
+    return curve.sort_values("dte").groupby("date")[["dte", "value"]].apply(one)
 
 
 def summarise(files: list[str]) -> pd.DataFrame:

@@ -1,11 +1,14 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from quantverse.ai import ask, ollama
+from quantverse.ai import understand
+from quantverse.ai.facts import Fact, problem
 from quantverse.api.app import app
+from quantverse.services.report import Evidence
 
-FACTS = {"F1": ask.Fact(text="SPY fell 10.94%, 6.1 times a normal day.", evidence=["p"], finding="moves.total"),
-         "D1": ask.Fact(text="[published 15 March 2020] Fed statement.", evidence=["fomc"], finding=None)}
+SOURCE = [Evidence(id="p", kind="prices", source="test", title="prices")]
+FACTS = {"F1": Fact(text="SPY fell 10.94%, 6.1 times a normal day.", evidence=SOURCE, finding="moves.total"),
+         "F2": Fact(text="[published 15 March 2020] Fed statement.", evidence=SOURCE)}
 
 
 @pytest.fixture(scope="module")
@@ -34,7 +37,7 @@ def test_out_of_range_offers_a_date(api):
 
 
 def test_system_endpoints(api):
-    assert api.get("/v1/health").json() == {"database": True, "ai": {"running": False, "llm": False, "embeddings": False}}
+    assert api.get("/v1/health").json() == {"database": True, "ai": {"running": False, "llm": False, "embeddings": False, "team": False}}
     assert api.get("/v1/coverage").json()["prices"] > 3000
     assert len(api.get("/v1/assets").json()) == 50
 
@@ -46,13 +49,13 @@ def test_search_never_returns_later_documents(api):
 
 
 def test_ask_without_a_model_gives_measured_findings(api):
-    r = api.post("/v1/ask", json={"question": "Why did SPY fall?", "day": "2020-03-16"}).json()
+    r = api.post("/v1/ask", json={"question": "Why did SPY fall?", "day": "2020-03-16"}).json()["answer"]
     assert r["mode"] == "summary" and "not reachable" in r["note"]
     assert "fell 10.9" in r["sentences"][0]["text"]
 
 
 def test_ask_declines_to_advise(api):
-    r = api.post("/v1/ask", json={"question": "Should I buy SPY?", "day": "2020-03-16"}).json()
+    r = api.post("/v1/ask", json={"question": "Should I buy SPY?", "day": "2020-03-16"}).json()["answer"]
     assert r["note"].startswith("QuantVerse does not give buy or sell advice")
 
 
@@ -60,30 +63,16 @@ def test_ask_needs_a_covered_company(api):
     assert api.post("/v1/ask", json={"question": "What is happening today?"}).status_code == 404
 
 
-def model(monkeypatch, *replies):
-    left = list(replies)
-    monkeypatch.setattr(ollama, "chat", lambda *a, **k: {"sentences": left.pop(0)})
-    return left
-
-
-def test_ask_retries_then_drops_made_up_numbers(api, monkeypatch):
-    good, bad = {"text": "SPY fell 10.94%.", "cites": ["F1"]}, {"text": "It fell 55.5%.", "cites": ["F1"]}
-    left = model(monkeypatch, [good, bad], [good, bad])
-    r = api.post("/v1/ask", json={"question": "Why did SPY fall?", "day": "2020-03-16"}).json()
-    assert (r["mode"], r["rejected"], left) == ("ai", 2, [])
-    assert [s["text"] for s in r["sentences"]] == ["SPY fell 10.94%."]
-
-
 @pytest.mark.parametrize("text, cites, ok", [
-    ("SPY fell 10.94%.", ["F1"], True), ("SPY fell 11%.", ["F1"], False), ("SPY fell 10.94%.", ["D1"], False),
+    ("SPY fell 10.94%.", ["F1"], True), ("SPY fell 11%.", ["F1"], False), ("SPY fell 10.94%.", ["F2"], False),
     ("SPY fell.", ["F9"], False), ("SPY fell.", [], False), ("You should sell SPY.", ["F1"], False),
     ("As F1 shows, SPY fell.", ["F1"], False)])
 def test_sentence_check(text, cites, ok):
-    assert (ask.check_sentence(text, cites, FACTS) is None) is ok
+    assert (problem(text, cites, FACTS) is None) is ok
 
 
 @pytest.mark.parametrize("question, ticker", [
     ("Why did Nvidia jump?", "NVDA"), ("is QQQ risky", "QQQ"), ("What happened to McDonald's", "MCD"),
     ("How will the S&P open?", "SPY"), ("Did home sales matter?", None), ("general mood", None)])
 def test_finding_the_ticker(question, ticker):
-    assert ask.find_ticker(question) == ticker
+    assert understand.tickers(question)[:1] == ([ticker] if ticker else [])

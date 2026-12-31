@@ -385,3 +385,5 @@ site/
 *_validation_report.*
 
 .venv/
+
+!quantverse/evaluate/questions.json

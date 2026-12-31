@@ -1,17 +1,19 @@
 """The four checks. Thresholds come from the services and were not tuned on these results."""
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date
+from datetime import date, timedelta
 
 import numpy as np
 import pandas as pd
 from scipy.stats import chi2
 
-from .. import universe
+from .. import db, universe
+from ..ai import retrieval
 from ..replay import NotAvailable, Replay
 from ..services import gaps as gap_service
 from ..services import moves as move_service
 from ..services import options as option_service
 from ..services import risk as risk_service
+from ..services import volatility as volatility_service
 from . import interval
 
 FAR = date(2100, 1, 1)
@@ -159,3 +161,67 @@ def risk() -> dict:
                         "spy_pct": round(spy.mean() * 100, 2), "spy_days": len(spy),
                         "tickers": len(rates), "tickers_passing_kupiec_test": int(passed)}
     return result
+
+
+def _volatility(ticker: str) -> pd.DataFrame:
+    replay, ahead = _all(ticker), volatility_service.AHEAD
+    prices, options_daily = replay.prices(ticker), replay.options_daily(ticker)
+    table, parts = volatility_service.build(prices), []
+    years = pd.Series([d.year for d in table.index], table.index)
+    for year in range(2012, 2026):
+        train = table[years < year].iloc[:-ahead]      # the last labels would reach into the test year
+        test = table[years == year].dropna(subset=[*volatility_service.PAST, "ahead", "recent"])
+        if len(train) < volatility_service.MIN_ROWS or test.empty:
+            continue
+        ours = volatility_service.fit_predict(train, test)
+        if len(options_daily):
+            ours = options_daily.iv_30.reindex(test.index).astype(float)
+        parts.append(pd.DataFrame({"ahead": test.ahead, "recent": test.recent, "ours": ours}).dropna())
+    return pd.concat(parts).assign(ticker=ticker)
+
+
+def volatility() -> dict:
+    """Is the 20-session forecast better than carrying the last 20 sessions forward?"""
+    with ThreadPoolExecutor(4) as workers:
+        data = pd.concat(workers.map(_volatility, [*universe.INDEX_ETFS, *universe.STOCKS]))
+    final = pd.Series([d.year >= 2023 for d in data.index], data.index).to_numpy()
+    funds = data.ticker.isin(universe.OPTION_TICKERS).to_numpy()
+
+    def score(rows: pd.DataFrame) -> dict:
+        def loss(forecast):                            # QLIKE, the usual score for volatility: lower is better
+            ratio = (rows.ahead / forecast) ** 2
+            return ratio - np.log(ratio) - 1
+        ours, recent = loss(rows.ours), loss(rows.recent)
+        return {"days": len(rows), "error": round(ours.mean(), 4), "recent_volatility_error": round(recent.mean(), 4),
+                "improvement_pct": round((1 - ours.mean() / recent.mean()) * 100, 1),
+                "gain_range": interval((recent - ours).to_numpy(), _months(rows.index)),
+                "average_miss_points": round((rows.ahead - rows.ours).abs().mean() * 100, 2),
+                "recent_average_miss_points": round((rows.ahead - rows.recent).abs().mean() * 100, 2)}
+    return {"question": "Is the 20-session volatility forecast better than assuming the last 20 sessions repeat?",
+            "method_chosen_on": "2012 to 2022", "final_test": "2023 to 2025, run once",
+            "etfs_from_option_prices": {"chosen_on": score(data[funds & ~final]), "final": score(data[funds & final])},
+            "stocks_from_past_swings": {"chosen_on": score(data[~funds & ~final]), "final": score(data[~funds & final])}}
+
+
+# How a person might ask for each kind of 8-K, without the words the filing title uses.
+ASKS = {"2.02": "How did {name} do last quarter?", "5.02": "Did anyone senior leave or join {name}?",
+        "5.07": "What did {name}'s shareholders decide at the annual meeting?", "1.01": "Has {name} signed any big deals?"}
+
+
+def search() -> dict:
+    """Does search bring back the newest filing of the right kind?"""
+    rng, found = np.random.default_rng(7), []
+    names = {t: n for t, (n, _) in universe.STOCKS.items()}
+    for item, ask in ASKS.items():
+        rows = db.query("SELECT ticker, occurred_at::date AS d FROM events WHERE kind = 'filing' AND payload->'items' ? %s "
+                        "AND occurred_at BETWEEN '2012-01-01' AND '2025-06-30' ORDER BY id", (item,))
+        for i in rng.choice(len(rows), 30, replace=False):
+            ticker, day = rows[i]["ticker"], rows[i]["d"] + timedelta(days=int(rng.integers(3, 25)))
+            replay = Replay.at(ticker, day)
+            newest = db.query("SELECT id FROM events WHERE kind = 'filing' AND ticker = %s AND payload->'items' ? %s AND occurred_at <= %s "
+                              "ORDER BY occurred_at DESC LIMIT 1", (ticker, item, replay.cutoff))[0]["id"]
+            ids = [h["id"] for h in retrieval.search(ask.format(name=names[ticker]), replay, ticker, 4)]
+            found.append(ids.index(newest) + 1 if newest in ids else 0)
+    ranks = np.array(found)
+    return {"question": "Is the newest filing of the right kind in the first 4 results?", "searches": len(ranks),
+            "in_top_4_pct": round(float((ranks > 0).mean() * 100), 1), "first_pct": round(float((ranks == 1).mean() * 100), 1)}

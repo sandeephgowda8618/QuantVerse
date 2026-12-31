@@ -108,7 +108,7 @@ def report(ticker: str, requested: date | None = None) -> GapsReport:
     if len(prices) < MIN_HISTORY:
         raise NotAvailable(f"{ticker} needs three years of earlier prices to estimate the open after {replay.day}.")
     options = replay.options_daily(ticker)
-    iv = options.iv_30.reindex(prices.index) if len(options) and options.index[-1] == replay.day else None
+    iv = options.iv_30.reindex(prices.index) if len(options) >= MIN_HISTORY and options.index[-1] == replay.day else None
     table = build(prices, replay.next_day, iv)
     row, train = table.iloc[[-1]], table.iloc[:-1]
     p = fit_predict(train, row).iloc[0]

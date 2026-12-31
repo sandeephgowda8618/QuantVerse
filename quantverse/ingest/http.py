@@ -16,6 +16,10 @@ _last: dict[str, float] = {}
 _guard = threading.Lock()
 
 
+class NotFound(Exception):
+    """The site has no such page."""
+
+
 def _wait(host: str) -> None:
     with _guard:
         lock = _locks.setdefault(host, threading.Lock())
@@ -41,6 +45,8 @@ def get(url: str, params: dict | None = None, headers: dict | None = None, max_a
                           timeout=timeout, follow_redirects=True)
             if r.status_code == 429 or r.status_code >= 500:
                 error = httpx.HTTPStatusError(f"{host} returned {r.status_code}", request=r.request, response=r)
+            elif r.status_code == 404:
+                raise NotFound(full)
             else:
                 r.raise_for_status()
                 path.parent.mkdir(parents=True, exist_ok=True)

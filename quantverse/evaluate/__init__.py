@@ -20,7 +20,7 @@ def interval(values: np.ndarray, groups: np.ndarray, draws: int = 1000) -> list[
 
 def run(names: list[str]) -> None:
     from . import checks
-    for name in names or ["options", "moves", "gaps", "risk"]:
+    for name in names or ["options", "moves", "gaps", "risk", "volatility", "search"]:
         result = getattr(checks, name)()
         db.upsert("evaluations", [dict(service=name, result=Jsonb(result))], ("service",))
         db.execute("UPDATE evaluations SET run_at = now() WHERE service = %s", (name,))

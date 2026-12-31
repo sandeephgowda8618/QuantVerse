@@ -5,9 +5,10 @@ import numpy as np
 import pandas as pd
 from pydantic import BaseModel
 
-from .. import db
+from .. import db, universe
 from ..market_calendar import close_of, next_session
 from ..replay import NotAvailable, Replay
+from . import volatility
 from .report import Evidence, Finding, Report, ordinal
 
 DECAY = 0.94        # weight kept from one day to the next when estimating volatility
@@ -36,6 +37,12 @@ class RiskPoint(BaseModel):
     drawdown: float
 
 
+class MonthAhead(BaseModel):
+    volatility: float      # yearly rate, %
+    move: float            # one-sigma move over the next 20 sessions, %
+    basis: str
+
+
 class RiskReport(Report):
     score: float
     level: str
@@ -43,6 +50,7 @@ class RiskReport(Report):
     loss_limit_99: float
     average_bad_loss: float
     beta: float | None
+    month_ahead: MonthAhead | None
     drivers: list[Driver]
     upcoming: list[Upcoming]
     history: list[RiskPoint]
@@ -122,6 +130,14 @@ def report(ticker: str, requested: date | None = None) -> RiskReport:
     if beta is not None:
         findings.append(Finding(id="risk.beta", value=beta, unit="x", evidence=[source.id],
                                 text=f"{ticker} has recently moved {beta:.2f}% for each 1% move in the S&P 500."))
+    priced = ticker in universe.OPTION_TICKERS and len(options) and options.index[-1] == replay.day
+    implied = float(options.iv_30.iloc[-1]) if priced and pd.notna(options.iv_30.iloc[-1]) else None
+    month, outlook = None, volatility.forecast(replay.prices(ticker), implied)
+    if outlook:
+        month = MonthAhead(volatility=round(outlook[0] * 100, 1), move=round(outlook[0] * (volatility.AHEAD / 252) ** .5 * 100, 1), basis=outlook[1])
+        findings.append(Finding(id="risk.month", value=month.volatility, unit="%", evidence=[source.id],
+                                text=f"Over the next 20 sessions, {month.basis} point to volatility of about {month.volatility:.1f}% a year, "
+                                     f"or a move of roughly {month.move:.1f}% either way."))
     ahead = upcoming(replay)
     if ahead:
         evidence.append(Evidence(id=f"calendar-{replay.day}", kind="calendar", source="FRED and Federal Reserve",
@@ -134,7 +150,7 @@ def report(ticker: str, requested: date | None = None) -> RiskReport:
         service="risk", ticker=ticker, requested=replay.requested, day=replay.day, known_until=replay.cutoff,
         headline=f"{ticker} risk is {level} ({score:.0f} out of 100).", findings=findings, evidence=evidence,
         score=round(score, 1), level=level, loss_limit_95=round(-limits[.05] * 100, 2),
-        loss_limit_99=round(-limits[.01] * 100, 2), average_bad_loss=round(-worst * 100, 2), beta=beta, drivers=drivers,
+        loss_limit_99=round(-limits[.01] * 100, 2), average_bad_loss=round(-worst * 100, 2), beta=beta, month_ahead=month, drivers=drivers,
         upcoming=ahead, history=[RiskPoint(date=d, volatility=round(v.volatility, 2), drawdown=round(v.drawdown, 2))
                                  for d, v in history.iterrows()],
         limits=["The score compares the ticker with its own past, not with other tickers.",

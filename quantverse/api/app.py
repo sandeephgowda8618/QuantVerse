@@ -2,21 +2,23 @@
 import logging
 from contextlib import asynccontextmanager
 from datetime import date, datetime
+from itertools import chain
 from typing import Annotated
+from uuid import UUID
 
 import psycopg
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from psycopg_pool import PoolTimeout
 from pydantic import BaseModel, Field
 
 from .. import db, ingest, universe
-from ..ai import ask as asking
-from ..ai import ollama, retrieval
+from ..ai import conversations, ollama, retrieval, team
 from ..config import settings
 from ..ingest import filings, news
 from ..replay import NotAvailable, Replay
+from ..services import brief as briefs
 from ..services import day as days
 from ..services import gaps, moves, options, risk
 from ..services.report import Evidence, event_evidence
@@ -90,6 +92,17 @@ class Source(BaseModel):
     detail: str | None
 
 
+class Job(BaseModel):
+    day: date
+    kind: str
+    status: str
+    tries: int
+    started: datetime | None
+    finished: datetime | None
+    result: dict | None
+    detail: str | None
+
+
 class Coverage(BaseModel):
     prices: int
     option_days: int
@@ -119,6 +132,9 @@ class Question(BaseModel):
     question: str = Field(min_length=3, max_length=500)
     ticker: str | None = None
     day: date | None = None
+    conversation: UUID | None = Field(None, description="Send the id from an earlier answer to ask a follow-up.")
+    full_team: bool = Field(False, description="Put a model in every role: planner, specialists and skeptic too. "
+                            "About five times slower and no more accurate on the benchmark; here for comparison.")
 
 
 class NewsLoaded(BaseModel):
@@ -167,6 +183,17 @@ def day_report(ticker: str, day: Day = None) -> days.DayReport:
     return days.report(known(ticker), day)
 
 
+@app.get("/v1/brief", tags=["services"], responses=MISSING,
+         description="Which of the 50 tickers deserve a look, and why. Works for any past day; the first request takes a few seconds.")
+def brief(day: Day = None) -> briefs.Brief:
+    return briefs.report(day)
+
+
+@app.get("/v1/jobs", tags=["system"], description="What the background worker did, newest first.")
+def jobs(limit: Annotated[int, Query(ge=1, le=100)] = 30) -> list[Job]:
+    return db.query("SELECT day, kind, status, tries, started, finished, result, detail FROM jobs ORDER BY day DESC, step LIMIT %s", (limit,))
+
+
 @app.get("/v1/options/{ticker}", tags=["services"], responses=MISSING)
 def options_report(ticker: str, day: Day = None) -> options.OptionsReport:
     return options.report(known(ticker), day)
@@ -193,9 +220,33 @@ def risk_report(ticker: str, day: Day = None) -> risk.RiskReport:
     return risk.report(known(ticker), day)
 
 
-@app.post("/v1/ask", tags=["ai"], responses=MISSING)
-def ask(body: Question) -> asking.Answer:
-    return asking.ask(body.question, known(body.ticker) if body.ticker else None, body.day)
+@app.post("/v1/ask", tags=["ai"], responses=MISSING,
+          description="Ask in plain words. The answer includes its evidence and every step taken. Send `conversation` to follow up.")
+def ask(body: Question) -> conversations.Saved:
+    return conversations.ask(body.question, known(body.ticker) if body.ticker else None, body.day, body.conversation,
+                             team.FULL if body.full_team else None)
+
+
+@app.post("/v1/ask/stream", tags=["ai"], responses=MISSING, response_class=StreamingResponse,
+          description="The same, as server-sent events: a `step` as each agent finishes something, then one `answer`.")
+def ask_stream(body: Question) -> StreamingResponse:
+    items = conversations.stream(body.question, known(body.ticker) if body.ticker else None, body.day, body.conversation,
+                                 team.FULL if body.full_team else None)
+    first = next(items)                                # so a bad question is a normal 404, not a broken stream
+
+    def events():
+        try:
+            for item in chain([first], items):
+                yield f"event: {'step' if isinstance(item, team.Step) else 'answer'}\ndata: {item.model_dump_json()}\n\n"
+        except Exception:                              # headers are already sent, so report it inside the stream
+            log.exception("team stream failed")
+            yield 'event: error\ndata: {"reason": "The team stopped unexpectedly. Please ask again."}\n\n'
+    return StreamingResponse(events(), media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
+
+
+@app.get("/v1/conversations/{conversation}", tags=["ai"], responses=MISSING)
+def conversation(conversation: UUID) -> list[conversations.Saved]:
+    return conversations.read(conversation)
 
 
 @app.get("/v1/search", tags=["ai"], responses=MISSING)

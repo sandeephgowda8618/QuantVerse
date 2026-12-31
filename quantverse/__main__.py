@@ -8,8 +8,9 @@ import uvicorn
 def load(sources: list[str], sample: bool = False) -> None:
     from . import ingest
     from .ai import retrieval
-    from .ingest import filings, macro, options, prices
+    from .ingest import filings, macro, options, prices, results
     loaders = {"prices": prices.load, "options": options.load, "macro": macro.load, "filings": filings.load,
+               "results": results.load,
                "embeddings": retrieval.embed_missing}
     ingest.prepare()
     if sample:
@@ -33,10 +34,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(prog="quantverse", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     p = commands.add_parser("load", help="load all sources, or the named ones")
-    p.add_argument("sources", nargs="*", choices=["prices", "options", "macro", "filings", "embeddings", []])
+    p.add_argument("sources", nargs="*", choices=["prices", "options", "macro", "filings", "results", "embeddings", []])
     p.add_argument("--sample", action="store_true", help="load only the small sample that ships with the repo")
     p = commands.add_parser("evaluate", help="measure the services against history")
-    p.add_argument("services", nargs="*", choices=["options", "moves", "gaps", "risk", []])
+    p.add_argument("services", nargs="*", choices=["options", "moves", "gaps", "risk", "volatility", "search", []])
+    p = commands.add_parser("worker", help="refresh the data after each session and write the brief")
+    p.add_argument("--once", action="store_true", help="work through what is due, then stop")
     p = commands.add_parser("serve", help="run the API")
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=8000)
@@ -46,6 +49,9 @@ def main() -> None:
     elif args.command == "evaluate":
         from .evaluate import run
         run(args.services)
+    elif args.command == "worker":
+        from . import worker
+        worker.run(once=args.once)
     else:
         uvicorn.run("quantverse.api.app:app", host=args.host, port=args.port)
 

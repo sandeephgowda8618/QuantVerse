@@ -25,7 +25,11 @@ def embed_missing() -> int:
 
 
 def search(text: str, replay: Replay, ticker: str | None = None, limit: int = 6) -> list[dict]:
-    """Best matches public by the replay cutoff. Works on words alone when Ollama is off."""
+    """Best matches public by the replay cutoff. Works on words alone when Ollama is off.
+
+    A reranking model was tried and removed: it ignores dates, so the newest filing of the right kind reached the
+    top 4 in 43% of 120 searches, against 100% without it.
+    """
     try:
         vector = _vector(ollama.embed([f"search_query: {text}"], timeout=15)[0])
     except ollama.Unavailable:

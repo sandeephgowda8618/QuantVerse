@@ -93,7 +93,7 @@ def test_percentile_compares_only_with_earlier_days():
 
 
 def test_missing_data_is_reported_not_invented():
-    with pytest.raises(NotAvailable, match="only, not AAPL"):
+    with pytest.raises(NotAvailable, match="No prices are loaded for AAPL"):
         options.report("AAPL")
     day = report("QQQ", CRASH)                           # the sample has no QQQ chains
     assert day.options.status == "not_available" and "not on this machine" in day.options.reason

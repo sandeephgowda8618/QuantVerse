@@ -7,6 +7,7 @@ import pandas as pd
 from pydantic import BaseModel
 
 from .. import universe
+from ..config import settings
 from ..ingest.options import chain_files
 from ..replay import NotAvailable, Replay
 from .report import Evidence, Finding, Report, ordinal
@@ -119,17 +120,23 @@ def _number(x: float) -> float | None:
     return None if pd.isna(x) else round(float(x), 4)
 
 
+def unbroken(daily: pd.DataFrame) -> pd.DataFrame:
+    """The latest run of days without a long hole, so "unusual" never compares across missing months."""
+    days = pd.Series(pd.to_datetime(daily.index), daily.index)
+    holes = days.diff() > pd.Timedelta(days=15)
+    return daily[holes.cumsum() == holes.sum()] if len(daily) else daily
+
+
 def report(ticker: str, requested: date | None = None) -> OptionsReport:
-    if ticker not in universe.OPTION_TICKERS:
-        raise NotAvailable(f"Option chains are loaded for {', '.join(universe.OPTION_TICKERS)} only, not {ticker}.")
     replay = Replay.at(ticker, requested)
-    daily = replay.options_daily(ticker, YEAR * 2)
+    daily = unbroken(replay.options_daily(ticker, YEAR * 2))
+    if daily.empty and ticker not in universe.OPTION_TICKERS:
+        raise NotAvailable(f"There is no {ticker} options history yet. Past chains cover {', '.join(universe.OPTION_TICKERS)}; "
+                           "the daily worker adds other tickers from the day it first runs.")
     if daily.empty or daily.index[-1] != replay.day:
         last = daily.index[-1] if len(daily) else None
         raise NotAvailable(f"There is no {ticker} option chain for {replay.day}.", last)
     table = features(daily)
-    if len(table) < 81:
-        raise NotAvailable(f"{ticker} needs 80 earlier days of options history to judge what is unusual.")
     today, past = table.iloc[-1], table.iloc[-YEAR - 1:-1]
     metrics = []
     for name, (label, unit) in METRICS.items():
@@ -143,9 +150,11 @@ def report(ticker: str, requested: date | None = None) -> OptionsReport:
             usual_high=_number(history.quantile(.9) * scale) if ok else None))
     by = {m.name: m for m in metrics}
     contracts = unusual_contracts(ticker, replay.day)
-    source = Evidence(id=f"chain-{ticker}-{replay.day}", kind="option_chain", source="options-dataset-hist",
+    live = (settings.options_dir / ticker.lower() / f"options_{replay.day.year}_{replay.day:%m-%d}.parquet").exists()
+    source = Evidence(id=f"chain-{ticker}-{replay.day}", kind="option_chain", source="Yahoo Finance" if live else "options-dataset-hist",
                       title=f"{ticker} option chain at the close, {replay.day}", at=replay.cutoff,
-                      url="https://github.com/anahatsingh-ui/options-dataset-hist")
+                      url=f"https://finance.yahoo.com/quote/{ticker}/options" if live else
+                      "https://github.com/anahatsingh-ui/options-dataset-hist")
     findings = []
 
     def add(name: str, text: str, lean: str = "neutral") -> None:
@@ -167,6 +176,12 @@ def report(ticker: str, requested: date | None = None) -> OptionsReport:
         add("skew_30", f"Downside puts cost {m.value:.1f} volatility points more than upside calls "
                        f"({ordinal(m.percentile)} percentile).",
             "down" if m.percentile >= 80 else "up" if m.percentile <= 20 else "neutral")
+    if len(table) < 81:                                # too short to rank, so just state the day's values
+        if by["iv_30"].value is not None:
+            add("iv_30", f"30-day implied volatility was {by['iv_30'].value:.1f}%, which prices in a move of about "
+                         f"{by['iv_30'].value * (30 / 365) ** .5:.1f}% either way over a month.")
+        if by["put_call"].value is not None:
+            add("put_call", f"{by['put_call'].value:.2f} puts traded for every call.")
     if contracts:
         c = contracts[0]
         findings.append(Finding(
@@ -184,7 +199,8 @@ def report(ticker: str, requested: date | None = None) -> OptionsReport:
     history = table.join(daily[["call_volume", "put_volume"]]).tail(YEAR)
     return OptionsReport(
         service="options", ticker=ticker, requested=replay.requested, day=replay.day, known_until=replay.cutoff,
-        headline=f"{ticker} options volume was {volume}, {lean}.{extremes}",
+        headline=(f"{ticker} options volume was {volume}, {lean}.{extremes}" if len(table) >= 81 else
+                  f"{ticker} has {len(table)} of the 80 days of options history needed to say what is unusual."),
         findings=findings, evidence=[source], unusual=unusual, metrics=metrics, contracts=contracts,
         history=[HistoryPoint(date=d, call_volume=r.call_volume, put_volume=r.put_volume, iv_30=_number(r.iv_30),
                               skew_30=_number(r.skew_30), put_call=_number(r.put_call)) for d, r in history.iterrows()],
