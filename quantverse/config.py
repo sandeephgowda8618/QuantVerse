@@ -1,0 +1,25 @@
+"""Settings, read from the environment or .env. No secret has a default value."""
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    database_url: str = "postgresql://quantverse:quantverse@127.0.0.1:5433/quantverse"
+    data_dir: Path = Path("data")
+    ollama_url: str = "http://127.0.0.1:11434"
+    llm_model: str = "llama3.1"
+    embed_model: str = "nomic-embed-text"
+    alpaca_api_key: str = ""
+    alpaca_secret_key: str = ""
+    sec_contact: str = ""
+    cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
+
+    @property
+    def options_dir(self) -> Path:
+        return self.data_dir / "raw" / "options"
+
+
+settings = Settings()

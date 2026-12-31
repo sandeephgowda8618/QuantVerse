@@ -1,117 +1,80 @@
-# QuantVerse uRISK: Institutional Financial Intelligence via RAG & Multi-Agent Orchestration
+# QuantVerse
 
-## Introduction & Purpose
-QuantVerse uRISK delivers advanced institutional financial intelligence by combining internal data pipelines with modern language models. Its core is a Retrieval-Augmented Generation (RAG) system that integrates a PostgreSQL database and a ChromaDB vector store to ground LLM outputs in verified evidence. This approach produces auditable, evidence-backed insights across specialized financial modules, significantly reducing hallucination risks. The platform targets use cases like real-time risk monitoring, options-flow interpretation, market-move explanation, and macro-gap forecasting, delivering both JSON-formatted machine-readable outputs and human-readable analyses for traders and quant teams.
+Replayable market intelligence. Pick a ticker and any past trading day, and four services tell you what was going on,
+using only what was public by that day's close.
 
----
+| Service | Question it answers |
+|---|---|
+| Options Flow | Is today's options activity unusual, and which way does it lean? |
+| Move Explainer | How much of the move was the market, the sector or the stock, and what came out around it? |
+| Macro Gap | How might the next session open, given the releases due before the bell? |
+| Risk | How risky is this ticker compared with its own past, and what is driving it? |
 
-## System Architecture
+**Ask** answers questions in plain words. Code computes every number; a local model only phrases the answer, and any
+sentence whose numbers or citations don't hold up is thrown away.
 
-![uRISK End-to-End Architecture & Agent Pipeline](docs/image/uRISK_End-to-End_Architecture_&_Agent_Pipeline.png)
+## Run it
 
-- **User Interfaces:** Terminal CLI (web dashboard removed in CLI-only version)
-- **LangGraph Orchestrator:** Supervisor → Fusion → Narrative (Llama 3.1)
-- **Real-Time Agents:** 7 parallel agents returning strict AgentOutput JSON
-- **Data & Tools:** Postgres, Chroma, internal tools, external APIs
+Needs Docker, Python 3.12 and, for AI wording, [Ollama](https://ollama.com). No API keys.
 
-The architecture is a chain: PostgreSQL → ChromaDB (Vector Store) → RAG Engine → LLM, ensuring that LLM-generated insights are fully auditable and grounded in data.
+```sh
+docker compose up -d db
+python3.12 -m venv .venv && .venv/bin/pip install -e '.[dev]'
+.venv/bin/python -m quantverse load --sample    # index ETFs through the 2020 crash, in seconds
+.venv/bin/python -m quantverse serve            # http://127.0.0.1:8000/docs
+```
 
----
+Try `/v1/day/SPY?day=2020-03-16`.
 
-## Multi-Agent Orchestration with LangGraph
+For everything (50 tickers, 2007 to today, options 2008 to 2025):
 
-![LangGraph Agent Architecture](docs/image/langgraph_architecture.png)
+```sh
+git clone --depth 1 https://github.com/anahatsingh-ui/options-dataset-hist data/raw/options   # 2.9 GB
+ollama pull llama3.1 && ollama pull nomic-embed-text
+.venv/bin/python -m quantverse load             # a few minutes; safe to stop and rerun
+.venv/bin/python -m quantverse evaluate
+```
 
-- **User Query:** Initial request or interaction from the user
-- **uRISKOrchestrator:** Manages and directs the overall workflow
-- **SupervisorNode:** Oversees and controls operational tasks
-- **Agent Layer → Fusion:** Combines data from multiple agent layers
+## How it fits together
 
-LangGraph orchestrates the multi-agent workflow. A SupervisorNode parses the user query and fans out tasks to specialist agent nodes (Market, News, Social, Options, Macro, Risk, DB-RAG). After all agents finish, a FusionNode combines their JSON outputs, and a NarrativeNode (using Llama 3.1) converts the fused result into a coherent natural-language explanation.
+```
+Yahoo, SEC EDGAR, FRED, Federal Reserve, GDELT      option chains (53.4M rows, Parquet)
+                  \                                   /  DuckDB
+                   Postgres + pgvector  <- daily summaries
+                             |
+                    Replay (one day, one cutoff)
+                             |
+          options · moves · gaps · risk  ->  Ask (LangGraph + Ollama)
+                             |
+                          FastAPI
+```
 
----
+- `quantverse/replay.py` is the only way services read market data, and it stops at the replay day's 4 pm close.
+  A test deletes all later data and checks that no answer changes.
+- `quantverse/ingest/` loads data, `services/` holds the four services, `ai/` search and Ask, `evaluate/` the checks below.
 
-## Database Schema & Data Flow
+## How good is it?
 
-![uRISK Database Schema Overview](docs/image/database_schema.png)
+Measured by `quantverse evaluate`, with thresholds set beforehand. Weak results are listed too.
 
-- **Core Tables (Postgres):** assets, market_prices, news_headlines, news_sentiment, regulatory_events, anomalies, price_gaps
-- **Vector Store (ChromaDB):** Stores text chunks tagged by ticker and risk type, each with a 768-d embedding
+| Check | Result |
+|---|---|
+| Risk: losses beyond the 5% limit, 50 tickers | 5.05% of days (1.12% for the 1% limit) |
+| Gaps: odds of a large gap, against always quoting the usual rate, 2012–2025 | 11.5% less error; 9.0% on release days |
+| Gaps: range meant to hold 80% of opens | held 80.9% |
+| Gaps: direction | **no better than the usual rate** |
+| Moves: 30 well-known days chosen by hand | 30 matched. These are easy, famous cases |
+| Moves: earnings as top cause | 59% of big stock-specific days, 0.6% of calm days |
+| Options: move after an unusual-volume day | **no clear difference** from other days |
 
-Each database table is linked to one or more agents, supporting real-time reasoning and rich internal knowledge for the RAG pipeline.
+## Limits
 
----
+- Option chains cover SPY, QQQ and IWM. The dataset is a mirror; the original went offline in 2026.
+- Prices are daily, so moves inside a day are not separated. Yahoo prices are for personal use.
+- A matching time shows what could have caused a move, not what did.
+- Headlines load per ticker and day (`POST /v1/news/{ticker}`), from GDELT since 2017 or Alpaca with a free key.
+- Not investment advice.
 
-## DB-RAG Agent: Curated Knowledge Base Retrieval
+## Credits
 
-![DB-RAG Agent Pipeline](docs/image/db_rag_agent.png)
-
-- **User Query Context → Embedding Model → Vector Retrieval (ChromaDB) & PostgreSQL Tables → Evidence Ranking → DB-RAG Agent → AgentOutput JSON**
-
-The DB-RAG Agent provides deep, contextual financial knowledge, leveraging a hybrid retrieval system for accuracy and relevance.
-
----
-
-## System Validation & Metrics
-
-![System Validation & Metrics](docs/image/system_validation.png)
-
-- **Real-Time Agent Execution:** All agents respond with structured AgentOutput JSON
-- **LangGraph Orchestration Success:** Supervisor → Agents → Fusion → Narrative works end-to-end
-- **CLI + Session Memory Working:** Query history, session_id, and timestamps logged correctly
-- **Fusion Attribution Integrity:** Each response produces attribution across Market/News/Social/etc.
-- **Confidence Scoring Stable (~0.85):** Consistent model reasoning quality
-- **Error Handling Captured in Logs:** Full context for all errors
-
----
-
-## Core Financial Intelligence Modules
-- **Core Risk Module:** Proactive risk monitoring and anomaly detection
-- **Options Flow Interpreter:** Institutional options market activity analysis
-- **Move Explainer:** Diagnoses sudden market moves
-- **Macro Gap Forecaster:** Predicts overnight opening gaps based on macroeconomic events
-
-Each agent operates on specific data inputs and emits a structured JSON output, supporting transparency and traceability.
-
----
-
-## How to Set Up and Run (CLI-Only)
-
-1. **Clone and Install**
-   ```bash
-   git clone <your-repo-url>
-   cd QuantVerse/urisk
-   pip install -r requirements.txt
-   ```
-2. **Configure Environment**
-   - Copy `.env.example` to `.env` and fill in your API keys and database credentials.
-   - Make sure your PostgreSQL and ChromaDB are running and accessible.
-3. **Initialize Database (if needed)**
-   ```bash
-   createdb quantverse
-   psql -d quantverse -f backend/db/migrations/001_init.sql
-   psql -d quantverse -f backend/db/seed/seed_assets.sql
-   ```
-4. **Run the CLI**
-   ```bash
-   python main.py
-   ```
-   - The CLI will launch in your terminal. Type `help` for available commands.
-   - All agent and LLM workflows are available via the CLI.
-
----
-
-## Notes
-- **No web server or REST API is included in this version.**
-- All FastAPI, uvicorn, and web UI code has been removed for security and simplicity.
-- If you need to restore API/web functionality, see previous commits or the `docs/` folder.
-
----
-
-## Project Status
-- **This CLI-only version is fully functional and ready for production or research use.**
-- All agent, LLM, and data workflows are accessible from the terminal.
-
----
-
-For more details, see the `docs/` folder.
+QuantVerse began as a four-person team project. Version 2 is a ground-up rebuild of its four services.

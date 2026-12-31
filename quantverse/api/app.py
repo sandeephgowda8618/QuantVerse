@@ -1,0 +1,235 @@
+"""The HTTP API. Every endpoint takes an optional replay `day`; without it, the latest loaded day is used."""
+import logging
+from contextlib import asynccontextmanager
+from datetime import date, datetime
+from typing import Annotated
+
+import psycopg
+from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from psycopg_pool import PoolTimeout
+from pydantic import BaseModel, Field
+
+from .. import db, ingest, universe
+from ..ai import ask as asking
+from ..ai import ollama, retrieval
+from ..config import settings
+from ..ingest import filings, news
+from ..replay import NotAvailable, Replay
+from ..services import day as days
+from ..services import gaps, moves, options, risk
+from ..services.report import Evidence, event_evidence
+
+log = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    yield
+    if db.pool.cache_info().currsize:
+        db.pool().close()
+        db.pool.cache_clear()
+
+
+app = FastAPI(title="QuantVerse", version="2.0.0", lifespan=lifespan,
+              description="Replayable market intelligence. Pick a ticker and a past trading day; "
+                          "every answer uses only what was public by that day's close.")
+app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_methods=["GET", "POST"], allow_headers=["*"])
+
+
+class Problem(BaseModel):
+    reason: str
+    nearest_date: date | None = None
+
+
+@app.exception_handler(NotAvailable)
+def not_available(_: Request, e: NotAvailable) -> JSONResponse:
+    return JSONResponse(Problem(reason=e.reason, nearest_date=e.nearest_date).model_dump(mode="json"), 404)
+
+
+@app.exception_handler(psycopg.OperationalError)
+@app.exception_handler(PoolTimeout)
+def database_down(_: Request, e: Exception) -> JSONResponse:
+    log.error("database: %s", e)
+    return JSONResponse({"reason": "The database is not reachable. Start it with: docker compose up -d"}, 503)
+
+
+@app.exception_handler(psycopg.errors.UndefinedTable)
+def not_loaded(_: Request, e: Exception) -> JSONResponse:
+    return JSONResponse({"reason": "No data is loaded yet. Run: python -m quantverse load"}, 503)
+
+
+def known(ticker: str) -> str:
+    ticker = ticker.upper()
+    if ticker not in {a["ticker"] for a in universe.assets()}:
+        raise NotAvailable(f"{ticker} is not covered. See /v1/assets for the list.")
+    return ticker
+
+
+Day = Annotated[date | None, Query(description="Replay date. Non-trading days use the session before.")]
+MISSING = {404: {"model": Problem, "description": "Not available, with the reason"}}
+
+
+class Asset(BaseModel):
+    ticker: str
+    name: str
+    kind: str
+    sector_etf: str | None
+    first_day: date | None
+    last_day: date | None
+    options_first_day: date | None
+    options_last_day: date | None
+
+
+class Source(BaseModel):
+    source: str
+    status: str
+    finished: datetime | None
+    rows: int | None
+    detail: str | None
+
+
+class Coverage(BaseModel):
+    prices: int
+    option_days: int
+    events: dict[str, int]
+    searchable_events: int
+    news_source: str
+    sources: list[Source]
+
+
+class Health(BaseModel):
+    database: bool
+    ai: dict[str, bool]
+
+
+class SearchHit(Evidence):
+    ticker: str | None
+    snippet: str
+
+
+class EventText(Evidence):
+    ticker: str | None
+    text: str
+    note: str | None = None
+
+
+class Question(BaseModel):
+    question: str = Field(min_length=3, max_length=500)
+    ticker: str | None = None
+    day: date | None = None
+
+
+class NewsLoaded(BaseModel):
+    ticker: str
+    day: date
+    saved: int
+
+
+@app.get("/v1/health", tags=["system"])
+def health() -> Health:
+    try:
+        db.query("SELECT 1")
+        ok = True
+    except (psycopg.OperationalError, PoolTimeout):
+        ok = False
+    return Health(database=ok, ai=ollama.status())
+
+
+@app.get("/v1/assets", tags=["system"])
+def assets() -> list[Asset]:
+    return db.query("""
+        SELECT a.ticker, a.name, a.kind, a.sector_etf, p.lo AS first_day, p.hi AS last_day,
+               o.lo AS options_first_day, o.hi AS options_last_day
+        FROM assets a
+        LEFT JOIN (SELECT ticker, min(date) lo, max(date) hi FROM prices GROUP BY 1) p USING (ticker)
+        LEFT JOIN (SELECT ticker, min(date) lo, max(date) hi FROM options_daily GROUP BY 1) o USING (ticker)
+        ORDER BY array_position(ARRAY['index_etf','stock','sector_etf'], a.kind), a.ticker""")
+
+
+@app.get("/v1/coverage", tags=["system"])
+def coverage() -> Coverage:
+    counts = db.query("""SELECT (SELECT count(*) FROM prices) AS prices, (SELECT count(*) FROM options_daily) AS option_days,
+                         (SELECT count(embedding) FROM events) AS searchable_events""")[0]
+    kinds = {r["kind"]: r["n"] for r in db.query("SELECT kind, count(*) AS n FROM events GROUP BY 1 ORDER BY 1")}
+    runs = db.query("SELECT DISTINCT ON (source) source, status, finished, rows, detail FROM load_runs ORDER BY source, id DESC")
+    return Coverage(**counts, events=kinds, sources=runs, news_source="Alpaca" if settings.alpaca_api_key else "GDELT")
+
+
+@app.get("/v1/evaluations", tags=["system"], description="How well each service did when tested against history.")
+def evaluations() -> dict[str, dict]:
+    return {r["service"]: r["result"] | {"run_at": r["run_at"].isoformat()} for r in db.query("SELECT * FROM evaluations")}
+
+
+@app.get("/v1/day/{ticker}", tags=["services"], responses=MISSING)
+def day_report(ticker: str, day: Day = None) -> days.DayReport:
+    return days.report(known(ticker), day)
+
+
+@app.get("/v1/options/{ticker}", tags=["services"], responses=MISSING)
+def options_report(ticker: str, day: Day = None) -> options.OptionsReport:
+    return options.report(known(ticker), day)
+
+
+@app.get("/v1/moves/{ticker}", tags=["services"], responses=MISSING)
+def moves_report(ticker: str, day: Day = None) -> moves.MovesReport:
+    return moves.report(known(ticker), day)
+
+
+@app.get("/v1/moves/{ticker}/recent", tags=["services"], responses=MISSING,
+         description="The largest moves in the year before the replay date, to jump to.")
+def recent_moves(ticker: str, day: Day = None, limit: Annotated[int, Query(ge=1, le=50)] = 10) -> list[moves.BigMove]:
+    return moves.recent(known(ticker), day, limit=limit)
+
+
+@app.get("/v1/gaps/{ticker}", tags=["services"], responses=MISSING)
+def gaps_report(ticker: str, day: Day = None) -> gaps.GapsReport:
+    return gaps.report(known(ticker), day)
+
+
+@app.get("/v1/risk/{ticker}", tags=["services"], responses=MISSING)
+def risk_report(ticker: str, day: Day = None) -> risk.RiskReport:
+    return risk.report(known(ticker), day)
+
+
+@app.post("/v1/ask", tags=["ai"], responses=MISSING)
+def ask(body: Question) -> asking.Answer:
+    return asking.ask(body.question, known(body.ticker) if body.ticker else None, body.day)
+
+
+@app.get("/v1/search", tags=["ai"], responses=MISSING)
+def search(q: Annotated[str, Query(min_length=2, max_length=300)], ticker: str = "SPY", day: Day = None,
+           limit: Annotated[int, Query(ge=1, le=25)] = 10) -> list[SearchHit]:
+    ticker = known(ticker)
+    hits = retrieval.search(q, Replay.at(ticker, day), ticker, limit)
+    return [SearchHit(**event_evidence(h).model_dump(), ticker=h["ticker"], snippet=h["detail"][:300]) for h in hits]
+
+
+@app.get("/v1/events/{event_id}", tags=["evidence"], responses=MISSING)
+def event(event_id: str) -> EventText:
+    found = db.query("SELECT * FROM events WHERE id = %s", (event_id,))
+    if not found:
+        raise NotAvailable("There is no stored document with that id.")
+    e, text, note = found[0], found[0]["detail"], None
+    if e["kind"] == "filing" and not text:
+        try:
+            text = filings.excerpt(e)
+            db.execute("UPDATE events SET detail = %s, embedding = NULL WHERE id = %s", (text, event_id))
+        except Exception as problem:  # the link still works without the text
+            note = str(problem)
+    return EventText(**event_evidence(e).model_dump(), ticker=e["ticker"], text=text, note=note)
+
+
+@app.post("/v1/news/{ticker}", tags=["evidence"], responses=MISSING,
+          description="Fetch and store headlines for one ticker and day, so Moves can use them.")
+def load_news(ticker: str, day: Day = None) -> NewsLoaded:
+    ticker = known(ticker)
+    replay = Replay.at(ticker, day)
+    try:
+        saved = ingest.tracked("news", lambda: news.load(ticker, replay.day))
+    except (psycopg.Error, PoolTimeout):
+        raise
+    except Exception as e:
+        raise HTTPException(502, f"Headlines could not be fetched: {e}") from e
+    return NewsLoaded(ticker=ticker, day=replay.day, saved=saved)

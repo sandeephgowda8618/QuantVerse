@@ -141,6 +141,7 @@ datasets/
 !**/seed_*.sql
 !**/sample_*.json
 !**/test_*.csv
+!sample/**
 
 # Financial data backups
 backups/
@@ -382,3 +383,5 @@ site/
 *_demo_results_*.json
 *_test_output.log
 *_validation_report.*
+
+.venv/

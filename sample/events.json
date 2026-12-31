@@ -1,0 +1,2553 @@
+{
+ "events": [
+  {
+   "id": "jobs-2016-01-08",
+   "kind": "jobs",
+   "occurred_at": "2016-01-08 13:30:00+00:00",
+   "title": "US jobs report for December 2015: unemployment 4.8%",
+   "detail": "Unemployment was 4.8%, compared with 5.4% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 5.4,
+    "unemployment": 4.8
+   }
+  },
+  {
+   "id": "cpi-2016-01-20",
+   "kind": "cpi",
+   "occurred_at": "2016-01-20 13:30:00+00:00",
+   "title": "US inflation for December 2015: 0.7% year on year",
+   "detail": "The Consumer Price Index rose 0.7% over 12 months, compared with 0.5% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 0.73,
+    "previous": 0.5
+   }
+  },
+  {
+   "id": "fomc-2016-01-27",
+   "kind": "fomc",
+   "occurred_at": "2016-01-27 19:00:00+00:00",
+   "title": "Federal Reserve statement, 27 January 2016",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. The Committee currently expects that, with gradual adjustments in the stance of monetary policy, economic activity will expand at a moderate pace and labor market indicators will continue to strengthen. Inflation is expected to remain low in the near term, in part because of the further declines in energy prices, but to rise to 2 percent over the medium term as the transitory effects of declines in energy and import prices dissipate and the labor market strengthens further. The Committee is closely monitoring global economic and financial developments and is assessing their implications for the labor market and inflation, and for the balance of risks to the outlook.\nGiven the economic outlook, the Committee decided to maintain the target range for the federal funds rate at 1/4 to 1/2 percent. The stance of monetary policy remains accommodative, thereby supporting further improvement in labor market conditions and a return to 2 percent inflation.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its objectives of maximum employment and 2 percent inflation. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments. In light of the current shortfall of inflation from 2 percent, the Committee will carefully monitor actual and expected progress toward its inflation goal. The Committee expects that economic conditions will evolve in a manner that will warrant only gradual increases in the federal funds rate; the federal funds rate is likely to remain, for some time, below levels that are expected to prevail in the longer run. However, the actual path of the federal funds rate will depend on the economic outlook as informed by incoming data.\nThe Committee is maintaining its existing policy of reinvesting principal payments from its holdings of agency debt and agency mortgage-backed securities in agency mortgage-backed securities and of rolling over maturing Treasury securities at auction, and it anticipates doing so until normalization of the level of the federal funds rate is well under way. This policy, by keeping the Committee's holdings of longer-term securities at sizable levels, should help maintain accommodative financial conditions.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20160127a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate at 1/4 to 1/2 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2016-02-05",
+   "kind": "jobs",
+   "occurred_at": "2016-02-05 13:30:00+00:00",
+   "title": "US jobs report for January 2016: unemployment 5.3%",
+   "detail": "Unemployment was 5.3%, compared with 6.1% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 6.1,
+    "unemployment": 5.3
+   }
+  },
+  {
+   "id": "cpi-2016-02-19",
+   "kind": "cpi",
+   "occurred_at": "2016-02-19 13:30:00+00:00",
+   "title": "US inflation for January 2016: 1.4% year on year",
+   "detail": "The Consumer Price Index rose 1.4% over 12 months, compared with 0.7% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 1.37,
+    "previous": 0.73
+   }
+  },
+  {
+   "id": "jobs-2016-03-04",
+   "kind": "jobs",
+   "occurred_at": "2016-03-04 13:30:00+00:00",
+   "title": "US jobs report for February 2016: unemployment 5.2%",
+   "detail": "Unemployment was 5.2%, compared with 5.8% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 5.8,
+    "unemployment": 5.2
+   }
+  },
+  {
+   "id": "cpi-2016-03-16",
+   "kind": "cpi",
+   "occurred_at": "2016-03-16 12:30:00+00:00",
+   "title": "US inflation for February 2016: 1.0% year on year",
+   "detail": "The Consumer Price Index rose 1.0% over 12 months, compared with 1.4% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 1.02,
+    "previous": 1.37
+   }
+  },
+  {
+   "id": "fomc-2016-03-16",
+   "kind": "fomc",
+   "occurred_at": "2016-03-16 18:00:00+00:00",
+   "title": "Federal Reserve statement, 16 March 2016",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. The Committee currently expects that, with gradual adjustments in the stance of monetary policy, economic activity will expand at a moderate pace and labor market indicators will continue to strengthen. However, global economic and financial developments continue to pose risks. Inflation is expected to remain low in the near term, in part because of earlier declines in energy prices, but to rise to 2 percent over the medium term as the transitory effects of declines in energy and import prices dissipate and the labor market strengthens further. The Committee continues to monitor inflation developments closely.\nAgainst this backdrop, the Committee decided to maintain the target range for the federal funds rate at 1/4 to 1/2 percent. The stance of monetary policy remains accommodative, thereby supporting further improvement in labor market conditions and a return to 2 percent inflation.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its objectives of maximum employment and 2 percent inflation. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments. In light of the current shortfall of inflation from 2 percent, the Committee will carefully monitor actual and expected progress toward its inflation goal. The Committee expects that economic conditions will evolve in a manner that will warrant only gradual increases in the federal funds rate; the federal funds rate is likely to remain, for some time, below levels that are expected to prevail in the longer run. However, the actual path of the federal funds rate will depend on the economic outlook as informed by incoming data.\nThe Committee is maintaining its existing policy of reinvesting principal payments from its holdings of agency debt and agency mortgage-backed securities in agency mortgage-backed securities and of rolling over maturing Treasury securities at auction, and it anticipates doing so until normalization of the level of the federal funds rate is well under way. This policy, by keeping the Committee's holdings of longer-term securities at sizable levels, should help maintain accommodative financial conditions.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20160316a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate at 1/4 to 1/2 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2016-04-01",
+   "kind": "jobs",
+   "occurred_at": "2016-04-01 12:30:00+00:00",
+   "title": "US jobs report for March 2016: unemployment 5.1%",
+   "detail": "Unemployment was 5.1%, compared with 5.6% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 5.6,
+    "unemployment": 5.1
+   }
+  },
+  {
+   "id": "cpi-2016-04-14",
+   "kind": "cpi",
+   "occurred_at": "2016-04-14 12:30:00+00:00",
+   "title": "US inflation for March 2016: 0.9% year on year",
+   "detail": "The Consumer Price Index rose 0.9% over 12 months, compared with 1.0% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 0.85,
+    "previous": 1.02
+   }
+  },
+  {
+   "id": "fomc-2016-04-27",
+   "kind": "fomc",
+   "occurred_at": "2016-04-27 18:00:00+00:00",
+   "title": "Federal Reserve statement, 27 April 2016",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. The Committee currently expects that, with gradual adjustments in the stance of monetary policy, economic activity will expand at a moderate pace and labor market indicators will continue to strengthen. Inflation is expected to remain low in the near term, in part because of earlier declines in energy prices, but to rise to 2 percent over the medium term as the transitory effects of declines in energy and import prices dissipate and the labor market strengthens further. The Committee continues to closely monitor inflation indicators and global economic and financial developments.\nAgainst this backdrop, the Committee decided to maintain the target range for the federal funds rate at 1/4 to 1/2 percent. The stance of monetary policy remains accommodative, thereby supporting further improvement in labor market conditions and a return to 2 percent inflation.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its objectives of maximum employment and 2 percent inflation. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments. In light of the current shortfall of inflation from 2 percent, the Committee will carefully monitor actual and expected progress toward its inflation goal. The Committee expects that economic conditions will evolve in a manner that will warrant only gradual increases in the federal funds rate; the federal funds rate is likely to remain, for some time, below levels that are expected to prevail in the longer run. However, the actual path of the federal funds rate will depend on the economic outlook as informed by incoming data.\nThe Committee is maintaining its existing policy of reinvesting principal payments from its holdings of agency debt and agency mortgage-backed securities in agency mortgage-backed securities and of rolling over maturing Treasury securities at auction, and it anticipates doing so until normalization of the level of the federal funds rate is well under way. This policy, by keeping the Committee's holdings of longer-term securities at sizable levels, should help maintain accommodative financial conditions.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20160427a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate at 1/4 to 1/2 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2016-05-06",
+   "kind": "jobs",
+   "occurred_at": "2016-05-06 12:30:00+00:00",
+   "title": "US jobs report for April 2016: unemployment 4.7%",
+   "detail": "Unemployment was 4.7%, compared with 5.1% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 5.1,
+    "unemployment": 4.7
+   }
+  },
+  {
+   "id": "cpi-2016-05-17",
+   "kind": "cpi",
+   "occurred_at": "2016-05-17 12:30:00+00:00",
+   "title": "US inflation for April 2016: 1.1% year on year",
+   "detail": "The Consumer Price Index rose 1.1% over 12 months, compared with 0.9% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 1.13,
+    "previous": 0.85
+   }
+  },
+  {
+   "id": "jobs-2016-06-03",
+   "kind": "jobs",
+   "occurred_at": "2016-06-03 12:30:00+00:00",
+   "title": "US jobs report for May 2016: unemployment 4.5%",
+   "detail": "Unemployment was 4.5%, compared with 5.3% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 5.3,
+    "unemployment": 4.5
+   }
+  },
+  {
+   "id": "fomc-2016-06-15",
+   "kind": "fomc",
+   "occurred_at": "2016-06-15 18:00:00+00:00",
+   "title": "Federal Reserve statement, 15 June 2016",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. The Committee currently expects that, with gradual adjustments in the stance of monetary policy, economic activity will expand at a moderate pace and labor market indicators will strengthen. Inflation is expected to remain low in the near term, in part because of earlier declines in energy prices, but to rise to 2 percent over the medium term as the transitory effects of past declines in energy and import prices dissipate and the labor market strengthens further. The Committee continues to closely monitor inflation indicators and global economic and financial developments.\nAgainst this backdrop, the Committee decided to maintain the target range for the federal funds rate at 1/4 to 1/2 percent. The stance of monetary policy remains accommodative, thereby supporting further improvement in labor market conditions and a return to 2 percent inflation.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its objectives of maximum employment and 2 percent inflation. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments. In light of the current shortfall of inflation from 2 percent, the Committee will carefully monitor actual and expected progress toward its inflation goal. The Committee expects that economic conditions will evolve in a manner that will warrant only gradual increases in the federal funds rate; the federal funds rate is likely to remain, for some time, below levels that are expected to prevail in the longer run. However, the actual path of the federal funds rate will depend on the economic outlook as informed by incoming data.\nThe Committee is maintaining its existing policy of reinvesting principal payments from its holdings of agency debt and agency mortgage-backed securities in agency mortgage-backed securities and of rolling over maturing Treasury securities at auction, and it anticipates doing so until normalization of the level of the federal funds rate is well under way. This policy, by keeping the Committee's holdings of longer-term securities at sizable levels, should help maintain accommodative financial conditions.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20160615a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate at 1/4 to 1/2 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "cpi-2016-06-16",
+   "kind": "cpi",
+   "occurred_at": "2016-06-16 12:30:00+00:00",
+   "title": "US inflation for May 2016: 1.0% year on year",
+   "detail": "The Consumer Price Index rose 1.0% over 12 months, compared with 1.1% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 1.02,
+    "previous": 1.13
+   }
+  },
+  {
+   "id": "jobs-2016-07-08",
+   "kind": "jobs",
+   "occurred_at": "2016-07-08 12:30:00+00:00",
+   "title": "US jobs report for June 2016: unemployment 5.1%",
+   "detail": "Unemployment was 5.1%, compared with 5.5% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 5.5,
+    "unemployment": 5.1
+   }
+  },
+  {
+   "id": "cpi-2016-07-15",
+   "kind": "cpi",
+   "occurred_at": "2016-07-15 12:30:00+00:00",
+   "title": "US inflation for June 2016: 1.0% year on year",
+   "detail": "The Consumer Price Index rose 1.0% over 12 months, compared with 1.0% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 1.0,
+    "previous": 1.02
+   }
+  },
+  {
+   "id": "fomc-2016-07-27",
+   "kind": "fomc",
+   "occurred_at": "2016-07-27 18:00:00+00:00",
+   "title": "Federal Reserve statement, 27 July 2016",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. The Committee currently expects that, with gradual adjustments in the stance of monetary policy, economic activity will expand at a moderate pace and labor market indicators will strengthen. Inflation is expected to remain low in the near term, in part because of earlier declines in energy prices, but to rise to 2 percent over the medium term as the transitory effects of past declines in energy and import prices dissipate and the labor market strengthens further. Near-term risks to the economic outlook have diminished. The Committee continues to closely monitor inflation indicators and global economic and financial developments.\nAgainst this backdrop, the Committee decided to maintain the target range for the federal funds rate at 1/4 to 1/2 percent. The stance of monetary policy remains accommodative, thereby supporting further improvement in labor market conditions and a return to 2 percent inflation.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its objectives of maximum employment and 2 percent inflation. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments. In light of the current shortfall of inflation from 2 percent, the Committee will carefully monitor actual and expected progress toward its inflation goal. The Committee expects that economic conditions will evolve in a manner that will warrant only gradual increases in the federal funds rate; the federal funds rate is likely to remain, for some time, below levels that are expected to prevail in the longer run. However, the actual path of the federal funds rate will depend on the economic outlook as informed by incoming data.\nThe Committee is maintaining its existing policy of reinvesting principal payments from its holdings of agency debt and agency mortgage-backed securities in agency mortgage-backed securities and of rolling over maturing Treasury securities at auction, and it anticipates doing so until normalization of the level of the federal funds rate is well under way. This policy, by keeping the Committee's holdings of longer-term securities at sizable levels, should help maintain accommodative financial conditions.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20160727a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate at 1/4 to 1/2 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2016-08-05",
+   "kind": "jobs",
+   "occurred_at": "2016-08-05 12:30:00+00:00",
+   "title": "US jobs report for July 2016: unemployment 5.1%",
+   "detail": "Unemployment was 5.1%, compared with 5.6% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 5.6,
+    "unemployment": 5.1
+   }
+  },
+  {
+   "id": "cpi-2016-08-16",
+   "kind": "cpi",
+   "occurred_at": "2016-08-16 12:30:00+00:00",
+   "title": "US inflation for July 2016: 0.8% year on year",
+   "detail": "The Consumer Price Index rose 0.8% over 12 months, compared with 1.0% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 0.83,
+    "previous": 1.0
+   }
+  },
+  {
+   "id": "jobs-2016-09-02",
+   "kind": "jobs",
+   "occurred_at": "2016-09-02 12:30:00+00:00",
+   "title": "US jobs report for August 2016: unemployment 5.0%",
+   "detail": "Unemployment was 5.0%, compared with 5.2% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 5.2,
+    "unemployment": 5.0
+   }
+  },
+  {
+   "id": "cpi-2016-09-16",
+   "kind": "cpi",
+   "occurred_at": "2016-09-16 12:30:00+00:00",
+   "title": "US inflation for August 2016: 1.1% year on year",
+   "detail": "The Consumer Price Index rose 1.1% over 12 months, compared with 0.8% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 1.06,
+    "previous": 0.83
+   }
+  },
+  {
+   "id": "fomc-2016-09-21",
+   "kind": "fomc",
+   "occurred_at": "2016-09-21 18:00:00+00:00",
+   "title": "Federal Reserve statement, 21 September 2016",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. The Committee expects that, with gradual adjustments in the stance of monetary policy, economic activity will expand at a moderate pace and labor market conditions will strengthen somewhat further. Inflation is expected to remain low in the near term, in part because of earlier declines in energy prices, but to rise to 2 percent over the medium term as the transitory effects of past declines in energy and import prices dissipate and the labor market strengthens further. Near-term risks to the economic outlook appear roughly balanced. The Committee continues to closely monitor inflation indicators and global economic and financial developments.\nAgainst this backdrop, the Committee decided to maintain the target range for the federal funds rate at 1/4 to 1/2 percent. The Committee judges that the case for an increase in the federal funds rate has strengthened but decided, for the time being, to wait for further evidence of continued progress toward its objectives. The stance of monetary policy remains accommodative, thereby supporting further improvement in labor market conditions and a return to 2 percent inflation.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its objectives of maximum employment and 2 percent inflation. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments. In light of the current shortfall of inflation from 2 percent, the Committee will carefully monitor actual and expected progress toward its inflation goal. The Committee expects that economic conditions will evolve in a manner that will warrant only gradual increases in the federal funds rate; the federal funds rate is likely to remain, for some time, below levels that are expected to prevail in the longer run. However, the actual path of the federal funds rate will depend on the economic outlook as informed by incoming data.\nThe Committee is maintaining its existing policy of reinvesting principal payments from its holdings of agency debt and agency mortgage-backed securities in agency mortgage-backed securities and of rolling over maturing Treasury securities at auction, and it anticipates doing so until normalization of the level of the federal funds rate is well under way. This policy, by keeping the Committee's holdings of longer-term securities at sizable levels, should help maintain accommodative financial conditions.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20160921a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate at 1/4 to 1/2 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2016-10-07",
+   "kind": "jobs",
+   "occurred_at": "2016-10-07 12:30:00+00:00",
+   "title": "US jobs report for September 2016: unemployment 4.8%",
+   "detail": "Unemployment was 4.8%, compared with 4.9% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 4.9,
+    "unemployment": 4.8
+   }
+  },
+  {
+   "id": "cpi-2016-10-18",
+   "kind": "cpi",
+   "occurred_at": "2016-10-18 12:30:00+00:00",
+   "title": "US inflation for September 2016: 1.5% year on year",
+   "detail": "The Consumer Price Index rose 1.5% over 12 months, compared with 1.1% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 1.46,
+    "previous": 1.06
+   }
+  },
+  {
+   "id": "fomc-2016-11-02",
+   "kind": "fomc",
+   "occurred_at": "2016-11-02 18:00:00+00:00",
+   "title": "Federal Reserve statement, 02 November 2016",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. The Committee expects that, with gradual adjustments in the stance of monetary policy, economic activity will expand at a moderate pace and labor market conditions will strengthen somewhat further. Inflation is expected to rise to 2 percent over the medium term as the transitory effects of past declines in energy and import prices dissipate and the labor market strengthens further. Near-term risks to the economic outlook appear roughly balanced. The Committee continues to closely monitor inflation indicators and global economic and financial developments.\nAgainst this backdrop, the Committee decided to maintain the target range for the federal funds rate at 1/4 to 1/2 percent. The Committee judges that the case for an increase in the federal funds rate has continued to strengthen but decided, for the time being, to wait for some further evidence of continued progress toward its objectives. The stance of monetary policy remains accommodative, thereby supporting further improvement in labor market conditions and a return to 2 percent inflation.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its objectives of maximum employment and 2 percent inflation. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments. In light of the current shortfall of inflation from 2 percent, the Committee will carefully monitor actual and expected progress toward its inflation goal. The Committee expects that economic conditions will evolve in a manner that will warrant only gradual increases in the federal funds rate; the federal funds rate is likely to remain, for some time, below levels that are expected to prevail in the longer run. However, the actual path of the federal funds rate will depend on the economic outlook as informed by incoming data.\nThe Committee is maintaining its existing policy of reinvesting principal payments from its holdings of agency debt and agency mortgage-backed securities in agency mortgage-backed securities and of rolling over maturing Treasury securities at auction, and it anticipates doing so until normalization of the level of the federal funds rate is well under way. This policy, by keeping the Committee's holdings of longer-term securities at sizable levels, should help maintain accommodative financial conditions.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20161102a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate at 1/4 to 1/2 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2016-11-04",
+   "kind": "jobs",
+   "occurred_at": "2016-11-04 12:30:00+00:00",
+   "title": "US jobs report for October 2016: unemployment 4.7%",
+   "detail": "Unemployment was 4.7%, compared with 4.8% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 4.8,
+    "unemployment": 4.7
+   }
+  },
+  {
+   "id": "cpi-2016-11-17",
+   "kind": "cpi",
+   "occurred_at": "2016-11-17 13:30:00+00:00",
+   "title": "US inflation for October 2016: 1.6% year on year",
+   "detail": "The Consumer Price Index rose 1.6% over 12 months, compared with 1.5% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 1.64,
+    "previous": 1.46
+   }
+  },
+  {
+   "id": "jobs-2016-12-02",
+   "kind": "jobs",
+   "occurred_at": "2016-12-02 13:30:00+00:00",
+   "title": "US jobs report for November 2016: unemployment 4.4%",
+   "detail": "Unemployment was 4.4%, compared with 4.8% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 4.8,
+    "unemployment": 4.4
+   }
+  },
+  {
+   "id": "fomc-2016-12-14",
+   "kind": "fomc",
+   "occurred_at": "2016-12-14 19:00:00+00:00",
+   "title": "Federal Reserve statement, 14 December 2016",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. The Committee expects that, with gradual adjustments in the stance of monetary policy, economic activity will expand at a moderate pace and labor market conditions will strengthen somewhat further. Inflation is expected to rise to 2 percent over the medium term as the transitory effects of past declines in energy and import prices dissipate and the labor market strengthens further. Near-term risks to the economic outlook appear roughly balanced. The Committee continues to closely monitor inflation indicators and global economic and financial developments.\nIn view of realized and expected labor market conditions and inflation, the Committee decided to raise the target range for the federal funds rate to 1/2 to 3/4 percent. The stance of monetary policy remains accommodative, thereby supporting some further strengthening in labor market conditions and a return to 2 percent inflation.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its objectives of maximum employment and 2 percent inflation. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments. In light of the current shortfall of inflation from 2 percent, the Committee will carefully monitor actual and expected progress toward its inflation goal. The Committee expects that economic conditions will evolve in a manner that will warrant only gradual increases in the federal funds rate; the federal funds rate is likely to remain, for some time, below levels that are expected to prevail in the longer run. However, the actual path of the federal funds rate will depend on the economic outlook as informed by incoming data.\nThe Committee is maintaining its existing policy of reinvesting principal payments from its holdings of agency debt and agency mortgage-backed securities in agency mortgage-backed securities and of rolling over maturing Treasury securities at auction, and it anticipates doing so until normalization of the level of the federal funds rate is well under way. This policy, by keeping the Committee's holdings of longer-term securities at sizable levels, should help maintain accommodative financial conditions.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20161214a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate to 1/2 to 3/4 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "cpi-2016-12-15",
+   "kind": "cpi",
+   "occurred_at": "2016-12-15 13:30:00+00:00",
+   "title": "US inflation for November 2016: 1.7% year on year",
+   "detail": "The Consumer Price Index rose 1.7% over 12 months, compared with 1.6% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 1.69,
+    "previous": 1.64
+   }
+  },
+  {
+   "id": "jobs-2017-01-06",
+   "kind": "jobs",
+   "occurred_at": "2017-01-06 13:30:00+00:00",
+   "title": "US jobs report for December 2016: unemployment 4.5%",
+   "detail": "Unemployment was 4.5%, compared with 4.8% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 4.8,
+    "unemployment": 4.5
+   }
+  },
+  {
+   "id": "cpi-2017-01-18",
+   "kind": "cpi",
+   "occurred_at": "2017-01-18 13:30:00+00:00",
+   "title": "US inflation for December 2016: 2.1% year on year",
+   "detail": "The Consumer Price Index rose 2.1% over 12 months, compared with 1.7% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 2.07,
+    "previous": 1.69
+   }
+  },
+  {
+   "id": "fomc-2017-02-01",
+   "kind": "fomc",
+   "occurred_at": "2017-02-01 19:00:00+00:00",
+   "title": "Federal Reserve statement, 01 February 2017",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. The Committee expects that, with gradual adjustments in the stance of monetary policy, economic activity will expand at a moderate pace, labor market conditions will strengthen somewhat further, and inflation will rise to 2 percent over the medium term. Near-term risks to the economic outlook appear roughly balanced. The Committee continues to closely monitor inflation indicators and global economic and financial developments.\nIn view of realized and expected labor market conditions and inflation, the Committee decided to maintain the target range for the federal funds rate at 1/2 to 3/4 percent. The stance of monetary policy remains accommodative, thereby supporting some further strengthening in labor market conditions and a return to 2 percent inflation.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its objectives of maximum employment and 2 percent inflation. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments. In light of the current shortfall of inflation from 2 percent, the Committee will carefully monitor actual and expected progress toward its inflation goal. The Committee expects that economic conditions will evolve in a manner that will warrant only gradual increases in the federal funds rate; the federal funds rate is likely to remain, for some time, below levels that are expected to prevail in the longer run. However, the actual path of the federal funds rate will depend on the economic outlook as informed by incoming data.\nThe Committee is maintaining its existing policy of reinvesting principal payments from its holdings of agency debt and agency mortgage-backed securities in agency mortgage-backed securities and of rolling over maturing Treasury securities at auction, and it anticipates doing so until normalization of the level of the federal funds rate is well under way. This policy, by keeping the Committee's holdings of longer-term securities at sizable levels, should help maintain accommodative financial conditions.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20170201a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate at 1/2 to 3/4 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2017-02-03",
+   "kind": "jobs",
+   "occurred_at": "2017-02-03 13:30:00+00:00",
+   "title": "US jobs report for January 2017: unemployment 5.1%",
+   "detail": "Unemployment was 5.1%, compared with 5.3% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 5.3,
+    "unemployment": 5.1
+   }
+  },
+  {
+   "id": "cpi-2017-02-15",
+   "kind": "cpi",
+   "occurred_at": "2017-02-15 13:30:00+00:00",
+   "title": "US inflation for January 2017: 2.5% year on year",
+   "detail": "The Consumer Price Index rose 2.5% over 12 months, compared with 2.1% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 2.5,
+    "previous": 2.07
+   }
+  },
+  {
+   "id": "jobs-2017-03-10",
+   "kind": "jobs",
+   "occurred_at": "2017-03-10 13:30:00+00:00",
+   "title": "US jobs report for February 2017: unemployment 4.9%",
+   "detail": "Unemployment was 4.9%, compared with 5.2% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 5.2,
+    "unemployment": 4.9
+   }
+  },
+  {
+   "id": "cpi-2017-03-15",
+   "kind": "cpi",
+   "occurred_at": "2017-03-15 12:30:00+00:00",
+   "title": "US inflation for February 2017: 2.7% year on year",
+   "detail": "The Consumer Price Index rose 2.7% over 12 months, compared with 2.5% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 2.74,
+    "previous": 2.5
+   }
+  },
+  {
+   "id": "fomc-2017-03-15",
+   "kind": "fomc",
+   "occurred_at": "2017-03-15 18:00:00+00:00",
+   "title": "Federal Reserve statement, 15 March 2017",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. The Committee expects that, with gradual adjustments in the stance of monetary policy, economic activity will expand at a moderate pace, labor market conditions will strengthen somewhat further, and inflation will stabilize around 2 percent over the medium term. Near-term risks to the economic outlook appear roughly balanced. The Committee continues to closely monitor inflation indicators and global economic and financial developments.\nIn view of realized and expected labor market conditions and inflation, the Committee decided to raise the target range for the federal funds rate to 3/4 to 1 percent. The stance of monetary policy remains accommodative, thereby supporting some further strengthening in labor market conditions and a sustained return to 2 percent inflation.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its objectives of maximum employment and 2 percent inflation. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments. The Committee will carefully monitor actual and expected inflation developments relative to its symmetric inflation goal. The Committee expects that economic conditions will evolve in a manner that will warrant gradual increases in the federal funds rate; the federal funds rate is likely to remain, for some time, below levels that are expected to prevail in the longer run. However, the actual path of the federal funds rate will depend on the economic outlook as informed by incoming data.\nThe Committee is maintaining its existing policy of reinvesting principal payments from its holdings of agency debt and agency mortgage-backed securities in agency mortgage-backed securities and of rolling over maturing Treasury securities at auction, and it anticipates doing so until normalization of the level of the federal funds rate is well under way. This policy, by keeping the Committee's holdings of longer-term securities at sizable levels, should help maintain accommodative financial conditions.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20170315a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate to 3/4 to 1 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2017-04-07",
+   "kind": "jobs",
+   "occurred_at": "2017-04-07 12:30:00+00:00",
+   "title": "US jobs report for March 2017: unemployment 4.6%",
+   "detail": "Unemployment was 4.6%, compared with 5.1% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 5.1,
+    "unemployment": 4.6
+   }
+  },
+  {
+   "id": "cpi-2017-04-14",
+   "kind": "cpi",
+   "occurred_at": "2017-04-14 12:30:00+00:00",
+   "title": "US inflation for March 2017: 2.4% year on year",
+   "detail": "The Consumer Price Index rose 2.4% over 12 months, compared with 2.7% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 2.38,
+    "previous": 2.74
+   }
+  },
+  {
+   "id": "fomc-2017-05-03",
+   "kind": "fomc",
+   "occurred_at": "2017-05-03 18:00:00+00:00",
+   "title": "Federal Reserve statement, 03 May 2017",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. The Committee views the slowing in growth during the first quarter as likely to be transitory and continues to expect that, with gradual adjustments in the stance of monetary policy, economic activity will expand at a moderate pace, labor market conditions will strengthen somewhat further, and inflation will stabilize around 2 percent over the medium term. Near-term risks to the economic outlook appear roughly balanced. The Committee continues to closely monitor inflation indicators and global economic and financial developments.\nIn view of realized and expected labor market conditions and inflation, the Committee decided to maintain the target range for the federal funds rate at 3/4 to 1 percent. The stance of monetary policy remains accommodative, thereby supporting some further strengthening in labor market conditions and a sustained return to 2 percent inflation.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its objectives of maximum employment and 2 percent inflation. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments. The Committee will carefully monitor actual and expected inflation developments relative to its symmetric inflation goal. The Committee expects that economic conditions will evolve in a manner that will warrant gradual increases in the federal funds rate; the federal funds rate is likely to remain, for some time, below levels that are expected to prevail in the longer run. However, the actual path of the federal funds rate will depend on the economic outlook as informed by incoming data.\nThe Committee is maintaining its existing policy of reinvesting principal payments from its holdings of agency debt and agency mortgage-backed securities in agency mortgage-backed securities and of rolling over maturing Treasury securities at auction, and it anticipates doing so until normalization of the level of the federal funds rate is well under way. This policy, by keeping the Committee's holdings of longer-term securities at sizable levels, should help maintain accommodative financial conditions.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20170503a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate at 3/4 to 1 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2017-05-05",
+   "kind": "jobs",
+   "occurred_at": "2017-05-05 12:30:00+00:00",
+   "title": "US jobs report for April 2017: unemployment 4.1%",
+   "detail": "Unemployment was 4.1%, compared with 4.7% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 4.7,
+    "unemployment": 4.1
+   }
+  },
+  {
+   "id": "cpi-2017-05-12",
+   "kind": "cpi",
+   "occurred_at": "2017-05-12 12:30:00+00:00",
+   "title": "US inflation for April 2017: 2.2% year on year",
+   "detail": "The Consumer Price Index rose 2.2% over 12 months, compared with 2.4% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 2.2,
+    "previous": 2.38
+   }
+  },
+  {
+   "id": "jobs-2017-06-02",
+   "kind": "jobs",
+   "occurred_at": "2017-06-02 12:30:00+00:00",
+   "title": "US jobs report for May 2017: unemployment 4.1%",
+   "detail": "Unemployment was 4.1%, compared with 4.5% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 4.5,
+    "unemployment": 4.1
+   }
+  },
+  {
+   "id": "cpi-2017-06-14",
+   "kind": "cpi",
+   "occurred_at": "2017-06-14 12:30:00+00:00",
+   "title": "US inflation for May 2017: 1.9% year on year",
+   "detail": "The Consumer Price Index rose 1.9% over 12 months, compared with 2.2% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 1.87,
+    "previous": 2.2
+   }
+  },
+  {
+   "id": "fomc-2017-06-14",
+   "kind": "fomc",
+   "occurred_at": "2017-06-14 18:00:00+00:00",
+   "title": "Federal Reserve statement, 14 June 2017",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. The Committee continues to expect that, with gradual adjustments in the stance of monetary policy, economic activity will expand at a moderate pace, and labor market conditions will strengthen somewhat further. Inflation on a 12-month basis is expected to remain somewhat below 2 percent in the near term but to stabilize around the Committee's 2 percent objective over the medium term. Near-term risks to the economic outlook appear roughly balanced, but the Committee is monitoring inflation developments closely.\nIn view of realized and expected labor market conditions and inflation, the Committee decided to raise the target range for the federal funds rate to 1 to 1-1/4 percent. The stance of monetary policy remains accommodative, thereby supporting some further strengthening in labor market conditions and a sustained return to 2 percent inflation.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its objectives of maximum employment and 2 percent inflation. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments. The Committee will carefully monitor actual and expected inflation developments relative to its symmetric inflation goal. The Committee expects that economic conditions will evolve in a manner that will warrant gradual increases in the federal funds rate; the federal funds rate is likely to remain, for some time, below levels that are expected to prevail in the longer run. However, the actual path of the federal funds rate will depend on the economic outlook as informed by incoming data.\nThe Committee is maintaining its existing policy of reinvesting principal payments from its holdings of agency debt and agency mortgage-backed securities in agency mortgage-backed securities and of rolling over maturing Treasury securities at auction. The Committee currently expects to begin implementing a balance sheet normalization program this year, provided that the economy evolves broadly as anticipated. This program, which would gradually reduce the Federal Reserve's securities holdings by decreasing reinvestment of principal payments from those securities, is described in the accompanying addendum to the Committee's Policy Normalization Principles and Plans.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20170614a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate to 1 to 1-1/4 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2017-07-07",
+   "kind": "jobs",
+   "occurred_at": "2017-07-07 12:30:00+00:00",
+   "title": "US jobs report for June 2017: unemployment 4.5%",
+   "detail": "Unemployment was 4.5%, compared with 5.1% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 5.1,
+    "unemployment": 4.5
+   }
+  },
+  {
+   "id": "cpi-2017-07-14",
+   "kind": "cpi",
+   "occurred_at": "2017-07-14 12:30:00+00:00",
+   "title": "US inflation for June 2017: 1.6% year on year",
+   "detail": "The Consumer Price Index rose 1.6% over 12 months, compared with 1.9% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 1.63,
+    "previous": 1.87
+   }
+  },
+  {
+   "id": "fomc-2017-07-26",
+   "kind": "fomc",
+   "occurred_at": "2017-07-26 18:00:00+00:00",
+   "title": "Federal Reserve statement, 26 July 2017",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. The Committee continues to expect that, with gradual adjustments in the stance of monetary policy, economic activity will expand at a moderate pace, and labor market conditions will strengthen somewhat further. Inflation on a 12-month basis is expected to remain somewhat below 2 percent in the near term but to stabilize around the Committee's 2 percent objective over the medium term. Near-term risks to the economic outlook appear roughly balanced, but the Committee is monitoring inflation developments closely.\nIn view of realized and expected labor market conditions and inflation, the Committee decided to maintain the target range for the federal funds rate at 1 to 1-1/4 percent. The stance of monetary policy remains accommodative, thereby supporting some further strengthening in labor market conditions and a sustained return to 2 percent inflation.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its objectives of maximum employment and 2 percent inflation. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments. The Committee will carefully monitor actual and expected inflation developments relative to its symmetric inflation goal. The Committee expects that economic conditions will evolve in a manner that will warrant gradual increases in the federal funds rate; the federal funds rate is likely to remain, for some time, below levels that are expected to prevail in the longer run. However, the actual path of the federal funds rate will depend on the economic outlook as informed by incoming data.\nFor the time being, the Committee is maintaining its existing policy of reinvesting principal payments from its holdings of agency debt and agency mortgage-backed securities in agency mortgage-backed securities and of rolling over maturing Treasury securities at auction. The Committee expects to begin implementing its balance sheet normalization program relatively soon, provided that the economy evolves broadly as anticipated; this program is described in the June 2017 Addendum to the Committee's Policy Normalization Principles and Plans.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20170726a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate at 1 to 1-1/4 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2017-08-04",
+   "kind": "jobs",
+   "occurred_at": "2017-08-04 12:30:00+00:00",
+   "title": "US jobs report for July 2017: unemployment 4.6%",
+   "detail": "Unemployment was 4.6%, compared with 5.1% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 5.1,
+    "unemployment": 4.6
+   }
+  },
+  {
+   "id": "cpi-2017-08-11",
+   "kind": "cpi",
+   "occurred_at": "2017-08-11 12:30:00+00:00",
+   "title": "US inflation for July 2017: 1.7% year on year",
+   "detail": "The Consumer Price Index rose 1.7% over 12 months, compared with 1.6% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 1.73,
+    "previous": 1.63
+   }
+  },
+  {
+   "id": "jobs-2017-09-01",
+   "kind": "jobs",
+   "occurred_at": "2017-09-01 12:30:00+00:00",
+   "title": "US jobs report for August 2017: unemployment 4.5%",
+   "detail": "Unemployment was 4.5%, compared with 5.0% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 5.0,
+    "unemployment": 4.5
+   }
+  },
+  {
+   "id": "cpi-2017-09-14",
+   "kind": "cpi",
+   "occurred_at": "2017-09-14 12:30:00+00:00",
+   "title": "US inflation for August 2017: 1.9% year on year",
+   "detail": "The Consumer Price Index rose 1.9% over 12 months, compared with 1.7% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 1.94,
+    "previous": 1.73
+   }
+  },
+  {
+   "id": "fomc-2017-09-20",
+   "kind": "fomc",
+   "occurred_at": "2017-09-20 18:00:00+00:00",
+   "title": "Federal Reserve statement, 20 September 2017",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. Hurricanes Harvey, Irma, and Maria have devastated many communities, inflicting severe hardship. Storm-related disruptions and rebuilding will affect economic activity in the near term, but past experience suggests that the storms are unlikely to materially alter the course of the national economy over the medium term. Consequently, the Committee continues to expect that, with gradual adjustments in the stance of monetary policy, economic activity will expand at a moderate pace, and labor market conditions will strengthen somewhat further. Higher prices for gasoline and some other items in the aftermath of the hurricanes will likely boost inflation temporarily; apart from that effect, inflation on a 12-month basis is expected to remain somewhat below 2 percent in the near term but to stabilize around the Committee's 2 percent objective over the medium term. Near-term risks to the economic outlook appear roughly balanced, but the Committee is monitoring inflation developments closely.\nIn view of realized and expected labor market conditions and inflation, the Committee decided to maintain the target range for the federal funds rate at 1 to 1-1/4 percent. The stance of monetary policy remains accommodative, thereby supporting some further strengthening in labor market conditions and a sustained return to 2 percent inflation.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its objectives of maximum employment and 2 percent inflation. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments. The Committee will carefully monitor actual and expected inflation developments relative to its symmetric inflation goal. The Committee expects that economic conditions will evolve in a manner that will warrant gradual increases in the federal funds rate; the federal funds rate is likely to remain, for some time, below levels that are expected to prevail in the longer run. However, the actual path of the federal funds rate will depend on the economic outlook as informed by incoming data.\nIn October, the Committee will initiate the balance sheet normalization program described in the June 2017 Addendum to the Committee's Policy Normalization Principles and Plans.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20170920a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate at 1 to 1-1/4 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2017-10-06",
+   "kind": "jobs",
+   "occurred_at": "2017-10-06 12:30:00+00:00",
+   "title": "US jobs report for September 2017: unemployment 4.1%",
+   "detail": "Unemployment was 4.1%, compared with 4.8% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 4.8,
+    "unemployment": 4.1
+   }
+  },
+  {
+   "id": "cpi-2017-10-13",
+   "kind": "cpi",
+   "occurred_at": "2017-10-13 12:30:00+00:00",
+   "title": "US inflation for September 2017: 2.2% year on year",
+   "detail": "The Consumer Price Index rose 2.2% over 12 months, compared with 1.9% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 2.23,
+    "previous": 1.94
+   }
+  },
+  {
+   "id": "fomc-2017-11-01",
+   "kind": "fomc",
+   "occurred_at": "2017-11-01 18:00:00+00:00",
+   "title": "Federal Reserve statement, 01 November 2017",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. Hurricane-related disruptions and rebuilding will continue to affect economic activity, employment, and inflation in the near term, but past experience suggests that the storms are unlikely to materially alter the course of the national economy over the medium term. Consequently, the Committee continues to expect that, with gradual adjustments in the stance of monetary policy, economic activity will expand at a moderate pace, and labor market conditions will strengthen somewhat further. Inflation on a 12-month basis is expected to remain somewhat below 2 percent in the near term but to stabilize around the Committee's 2 percent objective over the medium term. Near-term risks to the economic outlook appear roughly balanced, but the Committee is monitoring inflation developments closely.\nIn view of realized and expected labor market conditions and inflation, the Committee decided to maintain the target range for the federal funds rate at 1 to 1-1/4 percent. The stance of monetary policy remains accommodative, thereby supporting some further strengthening in labor market conditions and a sustained return to 2 percent inflation.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its objectives of maximum employment and 2 percent inflation. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments. The Committee will carefully monitor actual and expected inflation developments relative to its symmetric inflation goal. The Committee expects that economic conditions will evolve in a manner that will warrant gradual increases in the federal funds rate; the federal funds rate is likely to remain, for some time, below levels that are expected to prevail in the longer run. However, the actual path of the federal funds rate will depend on the economic outlook as informed by incoming data.\nThe balance sheet normalization program initiated in October 2017 is proceeding.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20171101a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate at 1 to 1-1/4 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2017-11-03",
+   "kind": "jobs",
+   "occurred_at": "2017-11-03 12:30:00+00:00",
+   "title": "US jobs report for October 2017: unemployment 3.9%",
+   "detail": "Unemployment was 3.9%, compared with 4.7% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 4.7,
+    "unemployment": 3.9
+   }
+  },
+  {
+   "id": "cpi-2017-11-15",
+   "kind": "cpi",
+   "occurred_at": "2017-11-15 13:30:00+00:00",
+   "title": "US inflation for October 2017: 2.0% year on year",
+   "detail": "The Consumer Price Index rose 2.0% over 12 months, compared with 2.2% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 2.04,
+    "previous": 2.23
+   }
+  },
+  {
+   "id": "jobs-2017-12-08",
+   "kind": "jobs",
+   "occurred_at": "2017-12-08 13:30:00+00:00",
+   "title": "US jobs report for November 2017: unemployment 3.9%",
+   "detail": "Unemployment was 3.9%, compared with 4.4% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 4.4,
+    "unemployment": 3.9
+   }
+  },
+  {
+   "id": "cpi-2017-12-13",
+   "kind": "cpi",
+   "occurred_at": "2017-12-13 13:30:00+00:00",
+   "title": "US inflation for November 2017: 2.2% year on year",
+   "detail": "The Consumer Price Index rose 2.2% over 12 months, compared with 2.0% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 2.2,
+    "previous": 2.04
+   }
+  },
+  {
+   "id": "fomc-2017-12-13",
+   "kind": "fomc",
+   "occurred_at": "2017-12-13 19:00:00+00:00",
+   "title": "Federal Reserve statement, 13 December 2017",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. Hurricane-related disruptions and rebuilding have affected economic activity, employment, and inflation in recent months but have not materially altered the outlook for the national economy. Consequently, the Committee continues to expect that, with gradual adjustments in the stance of monetary policy, economic activity will expand at a moderate pace and labor market conditions will remain strong. Inflation on a 12\u2011month basis is expected to remain somewhat below 2 percent in the near term but to stabilize around the Committee's 2 percent objective over the medium term. Near-term risks to the economic outlook appear roughly balanced, but the Committee is monitoring inflation developments closely.\nIn view of realized and expected labor market conditions and inflation, the Committee decided to raise the target range for the federal funds rate to 1-1/4 to 1\u20111/2 percent. The stance of monetary policy remains accommodative, thereby supporting strong labor market conditions and a sustained return to 2 percent inflation.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its objectives of maximum employment and 2 percent inflation. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments. The Committee will carefully monitor actual and expected inflation developments relative to its symmetric inflation goal. The Committee expects that economic conditions will evolve in a manner that will warrant gradual increases in the federal funds rate; the federal funds rate is likely to remain, for some time, below levels that are expected to prevail in the longer run. However, the actual path of the federal funds rate will depend on the economic outlook as informed by incoming data.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20171213a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate to 1-1/4 to 1\u20111/2 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2018-01-05",
+   "kind": "jobs",
+   "occurred_at": "2018-01-05 13:30:00+00:00",
+   "title": "US jobs report for December 2017: unemployment 3.9%",
+   "detail": "Unemployment was 3.9%, compared with 4.5% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 4.5,
+    "unemployment": 3.9
+   }
+  },
+  {
+   "id": "cpi-2018-01-12",
+   "kind": "cpi",
+   "occurred_at": "2018-01-12 13:30:00+00:00",
+   "title": "US inflation for December 2017: 2.1% year on year",
+   "detail": "The Consumer Price Index rose 2.1% over 12 months, compared with 2.2% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 2.11,
+    "previous": 2.2
+   }
+  },
+  {
+   "id": "fomc-2018-01-31",
+   "kind": "fomc",
+   "occurred_at": "2018-01-31 19:00:00+00:00",
+   "title": "Federal Reserve statement, 31 January 2018",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. The Committee expects that, with further gradual adjustments in the stance of monetary policy, economic activity will expand at a moderate pace and labor market conditions will remain strong. Inflation on a 12\u2011month basis is expected to move up this year and to stabilize around the Committee's 2 percent objective over the medium term. Near-term risks to the economic outlook appear roughly balanced, but the Committee is monitoring inflation developments closely.\nIn view of realized and expected labor market conditions and inflation, the Committee decided to maintain the target range for the federal funds rate at 1-1/4 to 1\u20111/2 percent. The stance of monetary policy remains accommodative, thereby supporting strong labor market conditions and a sustained return to 2 percent inflation.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its objectives of maximum employment and 2 percent inflation. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments. The Committee will carefully monitor actual and expected inflation developments relative to its symmetric inflation goal. The Committee expects that economic conditions will evolve in a manner that will warrant further gradual increases in the federal funds rate; the federal funds rate is likely to remain, for some time, below levels that are expected to prevail in the longer run. However, the actual path of the federal funds rate will depend on the economic outlook as informed by incoming data.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20180131a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate at 1-1/4 to 1\u20111/2 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2018-02-02",
+   "kind": "jobs",
+   "occurred_at": "2018-02-02 13:30:00+00:00",
+   "title": "US jobs report for January 2018: unemployment 4.5%",
+   "detail": "Unemployment was 4.5%, compared with 5.1% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 5.1,
+    "unemployment": 4.5
+   }
+  },
+  {
+   "id": "cpi-2018-02-14",
+   "kind": "cpi",
+   "occurred_at": "2018-02-14 13:30:00+00:00",
+   "title": "US inflation for January 2018: 2.1% year on year",
+   "detail": "The Consumer Price Index rose 2.1% over 12 months, compared with 2.1% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 2.07,
+    "previous": 2.11
+   }
+  },
+  {
+   "id": "jobs-2018-03-09",
+   "kind": "jobs",
+   "occurred_at": "2018-03-09 13:30:00+00:00",
+   "title": "US jobs report for February 2018: unemployment 4.4%",
+   "detail": "Unemployment was 4.4%, compared with 4.9% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 4.9,
+    "unemployment": 4.4
+   }
+  },
+  {
+   "id": "cpi-2018-03-13",
+   "kind": "cpi",
+   "occurred_at": "2018-03-13 12:30:00+00:00",
+   "title": "US inflation for February 2018: 2.2% year on year",
+   "detail": "The Consumer Price Index rose 2.2% over 12 months, compared with 2.1% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 2.21,
+    "previous": 2.07
+   }
+  },
+  {
+   "id": "fomc-2018-03-21",
+   "kind": "fomc",
+   "occurred_at": "2018-03-21 18:00:00+00:00",
+   "title": "Federal Reserve statement, 21 March 2018",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. The economic outlook has strengthened in recent months. The Committee expects that, with further gradual adjustments in the stance of monetary policy, economic activity will expand at a moderate pace in the medium term and labor market conditions will remain strong. Inflation on a 12-month basis is expected to move up in coming months and to stabilize around the Committee's 2 percent objective over the medium term. Near-term risks to the economic outlook appear roughly balanced, but the Committee is monitoring inflation developments closely.\nIn view of realized and expected labor market conditions and inflation, the Committee decided to raise the target range for the federal funds rate to 1-1/2 to 1-3/4 percent. The stance of monetary policy remains accommodative, thereby supporting strong labor market conditions and a sustained return to 2 percent inflation.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its objectives of maximum employment and 2 percent inflation. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments. The Committee will carefully monitor actual and expected inflation developments relative to its symmetric inflation goal. The Committee expects that economic conditions will evolve in a manner that will warrant further gradual increases in the federal funds rate; the federal funds rate is likely to remain, for some time, below levels that are expected to prevail in the longer run. However, the actual path of the federal funds rate will depend on the economic outlook as informed by incoming data.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20180321a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate to 1-1/2 to 1-3/4 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2018-04-06",
+   "kind": "jobs",
+   "occurred_at": "2018-04-06 12:30:00+00:00",
+   "title": "US jobs report for March 2018: unemployment 4.1%",
+   "detail": "Unemployment was 4.1%, compared with 4.6% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 4.6,
+    "unemployment": 4.1
+   }
+  },
+  {
+   "id": "cpi-2018-04-11",
+   "kind": "cpi",
+   "occurred_at": "2018-04-11 12:30:00+00:00",
+   "title": "US inflation for March 2018: 2.4% year on year",
+   "detail": "The Consumer Price Index rose 2.4% over 12 months, compared with 2.2% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 2.36,
+    "previous": 2.21
+   }
+  },
+  {
+   "id": "fomc-2018-05-02",
+   "kind": "fomc",
+   "occurred_at": "2018-05-02 18:00:00+00:00",
+   "title": "Federal Reserve statement, 02 May 2018",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. The Committee expects that, with further gradual adjustments in the stance of monetary policy, economic activity will expand at a moderate pace in the medium term and labor market conditions will remain strong. Inflation on a 12-month basis is expected to run near the Committee's symmetric 2 percent objective over the medium term. Risks to the economic outlook appear roughly balanced.\nIn view of realized and expected labor market conditions and inflation, the Committee decided to maintain the target range for the federal funds rate at 1-1/2 to 1-3/4 percent. The stance of monetary policy remains accommodative, thereby supporting strong labor market conditions and a sustained return to 2 percent inflation.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its objectives of maximum employment and 2 percent inflation. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments. The Committee will carefully monitor actual and expected inflation developments relative to its symmetric inflation goal. The Committee expects that economic conditions will evolve in a manner that will warrant further gradual increases in the federal funds rate; the federal funds rate is likely to remain, for some time, below levels that are expected to prevail in the longer run. However, the actual path of the federal funds rate will depend on the economic outlook as informed by incoming data.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20180502a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate at 1-1/2 to 1-3/4 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2018-05-04",
+   "kind": "jobs",
+   "occurred_at": "2018-05-04 12:30:00+00:00",
+   "title": "US jobs report for April 2018: unemployment 3.7%",
+   "detail": "Unemployment was 3.7%, compared with 4.1% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 4.1,
+    "unemployment": 3.7
+   }
+  },
+  {
+   "id": "cpi-2018-05-10",
+   "kind": "cpi",
+   "occurred_at": "2018-05-10 12:30:00+00:00",
+   "title": "US inflation for April 2018: 2.5% year on year",
+   "detail": "The Consumer Price Index rose 2.5% over 12 months, compared with 2.4% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 2.46,
+    "previous": 2.36
+   }
+  },
+  {
+   "id": "jobs-2018-06-01",
+   "kind": "jobs",
+   "occurred_at": "2018-06-01 12:30:00+00:00",
+   "title": "US jobs report for May 2018: unemployment 3.6%",
+   "detail": "Unemployment was 3.6%, compared with 4.1% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 4.1,
+    "unemployment": 3.6
+   }
+  },
+  {
+   "id": "cpi-2018-06-12",
+   "kind": "cpi",
+   "occurred_at": "2018-06-12 12:30:00+00:00",
+   "title": "US inflation for May 2018: 2.8% year on year",
+   "detail": "The Consumer Price Index rose 2.8% over 12 months, compared with 2.5% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 2.8,
+    "previous": 2.46
+   }
+  },
+  {
+   "id": "fomc-2018-06-13",
+   "kind": "fomc",
+   "occurred_at": "2018-06-13 18:00:00+00:00",
+   "title": "Federal Reserve statement, 13 June 2018",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. The Committee expects that further gradual increases in the target range for the federal funds rate will be consistent with sustained expansion of economic activity, strong labor market conditions, and inflation near the Committee's symmetric 2 percent objective over the medium term. Risks to the economic outlook appear roughly balanced.\nIn view of realized and expected labor market conditions and inflation, the Committee decided to raise the target range for the federal funds rate to 1-3/4 to 2 percent. The stance of monetary policy remains accommodative, thereby supporting strong labor market conditions and a sustained return to 2 percent inflation.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its maximum employment objective and its symmetric 2 percent inflation objective. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20180613a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate to 1-3/4 to 2 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2018-07-06",
+   "kind": "jobs",
+   "occurred_at": "2018-07-06 12:30:00+00:00",
+   "title": "US jobs report for June 2018: unemployment 4.2%",
+   "detail": "Unemployment was 4.2%, compared with 4.5% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 4.5,
+    "unemployment": 4.2
+   }
+  },
+  {
+   "id": "cpi-2018-07-12",
+   "kind": "cpi",
+   "occurred_at": "2018-07-12 12:30:00+00:00",
+   "title": "US inflation for June 2018: 2.9% year on year",
+   "detail": "The Consumer Price Index rose 2.9% over 12 months, compared with 2.8% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 2.87,
+    "previous": 2.8
+   }
+  },
+  {
+   "id": "fomc-2018-08-01",
+   "kind": "fomc",
+   "occurred_at": "2018-08-01 18:00:00+00:00",
+   "title": "Federal Reserve statement, 01 August 2018",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. The Committee expects that further gradual increases in the target range for the federal funds rate will be consistent with sustained expansion of economic activity, strong labor market conditions, and inflation near the Committee's symmetric 2 percent objective over the medium term. Risks to the economic outlook appear roughly balanced.\nIn view of realized and expected labor market conditions and inflation, the Committee decided to maintain the target range for the federal funds rate at 1-3/4 to 2 percent. The stance of monetary policy remains accommodative, thereby supporting strong labor market conditions and a sustained return to 2 percent inflation.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its maximum employment objective and its symmetric 2 percent inflation objective. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20180801a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate at 1-3/4 to 2 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2018-08-03",
+   "kind": "jobs",
+   "occurred_at": "2018-08-03 12:30:00+00:00",
+   "title": "US jobs report for July 2018: unemployment 4.1%",
+   "detail": "Unemployment was 4.1%, compared with 4.6% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 4.6,
+    "unemployment": 4.1
+   }
+  },
+  {
+   "id": "cpi-2018-08-10",
+   "kind": "cpi",
+   "occurred_at": "2018-08-10 12:30:00+00:00",
+   "title": "US inflation for July 2018: 2.9% year on year",
+   "detail": "The Consumer Price Index rose 2.9% over 12 months, compared with 2.9% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 2.95,
+    "previous": 2.87
+   }
+  },
+  {
+   "id": "jobs-2018-09-07",
+   "kind": "jobs",
+   "occurred_at": "2018-09-07 12:30:00+00:00",
+   "title": "US jobs report for August 2018: unemployment 3.9%",
+   "detail": "Unemployment was 3.9%, compared with 4.5% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 4.5,
+    "unemployment": 3.9
+   }
+  },
+  {
+   "id": "cpi-2018-09-13",
+   "kind": "cpi",
+   "occurred_at": "2018-09-13 12:30:00+00:00",
+   "title": "US inflation for August 2018: 2.7% year on year",
+   "detail": "The Consumer Price Index rose 2.7% over 12 months, compared with 2.9% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 2.7,
+    "previous": 2.95
+   }
+  },
+  {
+   "id": "fomc-2018-09-26",
+   "kind": "fomc",
+   "occurred_at": "2018-09-26 18:00:00+00:00",
+   "title": "Federal Reserve statement, 26 September 2018",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. The Committee expects that further gradual increases in the target range for the federal funds rate will be consistent with sustained expansion of economic activity, strong labor market conditions, and inflation near the Committee's symmetric 2 percent objective over the medium term. Risks to the economic outlook appear roughly balanced.\nIn view of realized and expected labor market conditions and inflation, the Committee decided to raise the target range for the federal funds rate to 2 to 2-1/4 percent.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its maximum employment objective and its symmetric 2 percent inflation objective. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20180926a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate to 2 to 2-1/4 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2018-10-05",
+   "kind": "jobs",
+   "occurred_at": "2018-10-05 12:30:00+00:00",
+   "title": "US jobs report for September 2018: unemployment 3.6%",
+   "detail": "Unemployment was 3.6%, compared with 4.1% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 4.1,
+    "unemployment": 3.6
+   }
+  },
+  {
+   "id": "cpi-2018-10-11",
+   "kind": "cpi",
+   "occurred_at": "2018-10-11 12:30:00+00:00",
+   "title": "US inflation for September 2018: 2.3% year on year",
+   "detail": "The Consumer Price Index rose 2.3% over 12 months, compared with 2.7% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 2.28,
+    "previous": 2.7
+   }
+  },
+  {
+   "id": "jobs-2018-11-02",
+   "kind": "jobs",
+   "occurred_at": "2018-11-02 12:30:00+00:00",
+   "title": "US jobs report for October 2018: unemployment 3.5%",
+   "detail": "Unemployment was 3.5%, compared with 3.9% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 3.9,
+    "unemployment": 3.5
+   }
+  },
+  {
+   "id": "fomc-2018-11-08",
+   "kind": "fomc",
+   "occurred_at": "2018-11-08 19:00:00+00:00",
+   "title": "Federal Reserve statement, 08 November 2018",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. The Committee expects that further gradual increases in the target range for the federal funds rate will be consistent with sustained expansion of economic activity, strong labor market conditions, and inflation near the Committee's symmetric 2 percent objective over the medium term. Risks to the economic outlook appear roughly balanced.\nIn view of realized and expected labor market conditions and inflation, the Committee decided to maintain the target range for the federal funds rate at 2 to 2-1/4 percent.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its maximum employment objective and its symmetric 2 percent inflation objective. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20181108a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate at 2 to 2-1/4 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "cpi-2018-11-14",
+   "kind": "cpi",
+   "occurred_at": "2018-11-14 13:30:00+00:00",
+   "title": "US inflation for October 2018: 2.5% year on year",
+   "detail": "The Consumer Price Index rose 2.5% over 12 months, compared with 2.3% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 2.52,
+    "previous": 2.28
+   }
+  },
+  {
+   "id": "jobs-2018-12-07",
+   "kind": "jobs",
+   "occurred_at": "2018-12-07 13:30:00+00:00",
+   "title": "US jobs report for November 2018: unemployment 3.5%",
+   "detail": "Unemployment was 3.5%, compared with 3.9% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 3.9,
+    "unemployment": 3.5
+   }
+  },
+  {
+   "id": "cpi-2018-12-12",
+   "kind": "cpi",
+   "occurred_at": "2018-12-12 13:30:00+00:00",
+   "title": "US inflation for November 2018: 2.2% year on year",
+   "detail": "The Consumer Price Index rose 2.2% over 12 months, compared with 2.5% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 2.18,
+    "previous": 2.52
+   }
+  },
+  {
+   "id": "fomc-2018-12-19",
+   "kind": "fomc",
+   "occurred_at": "2018-12-19 19:00:00+00:00",
+   "title": "Federal Reserve statement, 19 December 2018",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. The Committee judges that some further gradual increases in the target range for the federal funds rate will be consistent with sustained expansion of economic activity, strong labor market conditions, and inflation near the Committee's symmetric 2 percent objective over the medium term. The Committee judges that risks to the economic outlook are roughly balanced, but will continue to monitor global economic and financial developments and assess their implications for the economic outlook.\nIn view of realized and expected labor market conditions and inflation, the Committee decided to raise the target range for the federal funds rate to 2-1/4 to 2\u20111/2 percent.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its maximum employment objective and its symmetric 2 percent inflation objective. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20181219a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate to 2-1/4 to 2\u20111/2 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2019-01-04",
+   "kind": "jobs",
+   "occurred_at": "2019-01-04 13:30:00+00:00",
+   "title": "US jobs report for December 2018: unemployment 3.7%",
+   "detail": "Unemployment was 3.7%, compared with 3.9% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 3.9,
+    "unemployment": 3.7
+   }
+  },
+  {
+   "id": "cpi-2019-01-11",
+   "kind": "cpi",
+   "occurred_at": "2019-01-11 13:30:00+00:00",
+   "title": "US inflation for December 2018: 1.9% year on year",
+   "detail": "The Consumer Price Index rose 1.9% over 12 months, compared with 2.2% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 1.91,
+    "previous": 2.18
+   }
+  },
+  {
+   "id": "fomc-2019-01-30",
+   "kind": "fomc",
+   "occurred_at": "2019-01-30 19:00:00+00:00",
+   "title": "Federal Reserve statement, 30 January 2019",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. In support of these goals, the Committee decided to maintain the target range for the federal funds rate at 2-1/4 to 2-1/2 percent. The Committee continues to view sustained expansion of economic activity, strong labor market conditions, and inflation near the Committee's symmetric 2 percent objective as the most likely outcomes. In light of global economic and financial developments and muted inflation pressures, the Committee will be patient as it determines what future adjustments to the target range for the federal funds rate may be appropriate to support these outcomes.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its maximum employment objective and its symmetric 2 percent inflation objective. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190130a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate at 2-1/4 to 2-1/2 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2019-02-01",
+   "kind": "jobs",
+   "occurred_at": "2019-02-01 13:30:00+00:00",
+   "title": "US jobs report for January 2019: unemployment 4.4%",
+   "detail": "Unemployment was 4.4%, compared with 4.5% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 4.5,
+    "unemployment": 4.4
+   }
+  },
+  {
+   "id": "cpi-2019-02-13",
+   "kind": "cpi",
+   "occurred_at": "2019-02-13 13:30:00+00:00",
+   "title": "US inflation for January 2019: 1.6% year on year",
+   "detail": "The Consumer Price Index rose 1.6% over 12 months, compared with 1.9% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 1.55,
+    "previous": 1.91
+   }
+  },
+  {
+   "id": "jobs-2019-03-08",
+   "kind": "jobs",
+   "occurred_at": "2019-03-08 13:30:00+00:00",
+   "title": "US jobs report for February 2019: unemployment 4.1%",
+   "detail": "Unemployment was 4.1%, compared with 4.4% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 4.4,
+    "unemployment": 4.1
+   }
+  },
+  {
+   "id": "cpi-2019-03-12",
+   "kind": "cpi",
+   "occurred_at": "2019-03-12 12:30:00+00:00",
+   "title": "US inflation for February 2019: 1.5% year on year",
+   "detail": "The Consumer Price Index rose 1.5% over 12 months, compared with 1.6% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 1.52,
+    "previous": 1.55
+   }
+  },
+  {
+   "id": "fomc-2019-03-20",
+   "kind": "fomc",
+   "occurred_at": "2019-03-20 18:00:00+00:00",
+   "title": "Federal Reserve statement, 20 March 2019",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. In support of these goals, the Committee decided to maintain the target range for the federal funds rate at 2-1/4 to 2-1/2 percent. The Committee continues to view sustained expansion of economic activity, strong labor market conditions, and inflation near the Committee's symmetric 2 percent objective as the most likely outcomes. In light of global economic and financial developments and muted inflation pressures, the Committee will be patient as it determines what future adjustments to the target range for the federal funds rate may be appropriate to support these outcomes.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its maximum employment objective and its symmetric 2 percent inflation objective. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190320a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate at 2-1/4 to 2-1/2 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2019-04-05",
+   "kind": "jobs",
+   "occurred_at": "2019-04-05 12:30:00+00:00",
+   "title": "US jobs report for March 2019: unemployment 3.9%",
+   "detail": "Unemployment was 3.9%, compared with 4.1% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 4.1,
+    "unemployment": 3.9
+   }
+  },
+  {
+   "id": "cpi-2019-04-10",
+   "kind": "cpi",
+   "occurred_at": "2019-04-10 12:30:00+00:00",
+   "title": "US inflation for March 2019: 1.9% year on year",
+   "detail": "The Consumer Price Index rose 1.9% over 12 months, compared with 1.5% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 1.86,
+    "previous": 1.52
+   }
+  },
+  {
+   "id": "fomc-2019-05-01",
+   "kind": "fomc",
+   "occurred_at": "2019-05-01 18:00:00+00:00",
+   "title": "Federal Reserve statement, 01 May 2019",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. In support of these goals, the Committee decided to maintain the target range for the federal funds rate at 2-1/4 to 2-1/2 percent. The Committee continues to view sustained expansion of economic activity, strong labor market conditions, and inflation near the Committee's symmetric 2 percent objective as the most likely outcomes. In light of global economic and financial developments and muted inflation pressures, the Committee will be patient as it determines what future adjustments to the target range for the federal funds rate may be appropriate to support these outcomes.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its maximum employment objective and its symmetric 2 percent inflation objective. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190501a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate at 2-1/4 to 2-1/2 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2019-05-03",
+   "kind": "jobs",
+   "occurred_at": "2019-05-03 12:30:00+00:00",
+   "title": "US jobs report for April 2019: unemployment 3.3%",
+   "detail": "Unemployment was 3.3%, compared with 3.7% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 3.7,
+    "unemployment": 3.3
+   }
+  },
+  {
+   "id": "cpi-2019-05-10",
+   "kind": "cpi",
+   "occurred_at": "2019-05-10 12:30:00+00:00",
+   "title": "US inflation for April 2019: 2.0% year on year",
+   "detail": "The Consumer Price Index rose 2.0% over 12 months, compared with 1.9% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 2.0,
+    "previous": 1.86
+   }
+  },
+  {
+   "id": "jobs-2019-06-07",
+   "kind": "jobs",
+   "occurred_at": "2019-06-07 12:30:00+00:00",
+   "title": "US jobs report for May 2019: unemployment 3.4%",
+   "detail": "Unemployment was 3.4%, compared with 3.6% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 3.6,
+    "unemployment": 3.4
+   }
+  },
+  {
+   "id": "cpi-2019-06-12",
+   "kind": "cpi",
+   "occurred_at": "2019-06-12 12:30:00+00:00",
+   "title": "US inflation for May 2019: 1.8% year on year",
+   "detail": "The Consumer Price Index rose 1.8% over 12 months, compared with 2.0% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 1.79,
+    "previous": 2.0
+   }
+  },
+  {
+   "id": "fomc-2019-06-19",
+   "kind": "fomc",
+   "occurred_at": "2019-06-19 18:00:00+00:00",
+   "title": "Federal Reserve statement, 19 June 2019",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. In support of these goals, the Committee decided to maintain the target range for the federal funds rate at 2-1/4 to 2-1/2 percent. The Committee continues to view sustained expansion of economic activity, strong labor market conditions, and inflation near the Committee's symmetric 2 percent objective as the most likely outcomes, but uncertainties about this outlook have increased. In light of these uncertainties and muted inflation pressures, the Committee will closely monitor the implications of incoming information for the economic outlook and will act as appropriate to sustain the expansion, with a strong labor market and inflation near its symmetric 2 percent objective.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its maximum employment objective and its symmetric 2 percent inflation objective. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190619a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate at 2-1/4 to 2-1/2 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2019-07-05",
+   "kind": "jobs",
+   "occurred_at": "2019-07-05 12:30:00+00:00",
+   "title": "US jobs report for June 2019: unemployment 3.8%",
+   "detail": "Unemployment was 3.8%, compared with 4.2% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 4.2,
+    "unemployment": 3.8
+   }
+  },
+  {
+   "id": "cpi-2019-07-11",
+   "kind": "cpi",
+   "occurred_at": "2019-07-11 12:30:00+00:00",
+   "title": "US inflation for June 2019: 1.6% year on year",
+   "detail": "The Consumer Price Index rose 1.6% over 12 months, compared with 1.8% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 1.65,
+    "previous": 1.79
+   }
+  },
+  {
+   "id": "fomc-2019-07-31",
+   "kind": "fomc",
+   "occurred_at": "2019-07-31 18:00:00+00:00",
+   "title": "Federal Reserve statement, 31 July 2019",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. In light of the implications of global developments for the economic outlook as well as muted inflation pressures, the Committee decided to lower the target range for the federal funds rate to 2 to 2-1/4 percent. This action supports the Committee's view that sustained expansion of economic activity, strong labor market conditions, and inflation near the Committee's symmetric 2 percent objective are the most likely outcomes, but uncertainties about this outlook remain. As the Committee contemplates the future path of the target range for the federal funds rate, it will continue to monitor the implications of incoming information for the economic outlook and will act as appropriate to sustain the expansion, with a strong labor market and inflation near its symmetric 2 percent objective.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its maximum employment objective and its symmetric 2 percent inflation objective. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments.\nThe Committee will conclude the reduction of its aggregate securities holdings in the System Open Market Account in August, two months earlier than previously indicated.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190731a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate to 2 to 2-1/4 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2019-08-02",
+   "kind": "jobs",
+   "occurred_at": "2019-08-02 12:30:00+00:00",
+   "title": "US jobs report for July 2019: unemployment 4.0%",
+   "detail": "Unemployment was 4.0%, compared with 4.1% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 4.1,
+    "unemployment": 4.0
+   }
+  },
+  {
+   "id": "cpi-2019-08-13",
+   "kind": "cpi",
+   "occurred_at": "2019-08-13 12:30:00+00:00",
+   "title": "US inflation for July 2019: 1.8% year on year",
+   "detail": "The Consumer Price Index rose 1.8% over 12 months, compared with 1.6% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 1.81,
+    "previous": 1.65
+   }
+  },
+  {
+   "id": "jobs-2019-09-06",
+   "kind": "jobs",
+   "occurred_at": "2019-09-06 12:30:00+00:00",
+   "title": "US jobs report for August 2019: unemployment 3.8%",
+   "detail": "Unemployment was 3.8%, compared with 3.9% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 3.9,
+    "unemployment": 3.8
+   }
+  },
+  {
+   "id": "cpi-2019-09-12",
+   "kind": "cpi",
+   "occurred_at": "2019-09-12 12:30:00+00:00",
+   "title": "US inflation for August 2019: 1.7% year on year",
+   "detail": "The Consumer Price Index rose 1.7% over 12 months, compared with 1.8% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 1.75,
+    "previous": 1.81
+   }
+  },
+  {
+   "id": "fomc-2019-09-18",
+   "kind": "fomc",
+   "occurred_at": "2019-09-18 18:00:00+00:00",
+   "title": "Federal Reserve statement, 18 September 2019",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. In light of the implications of global developments for the economic outlook as well as muted inflation pressures, the Committee decided to lower the target range for the federal funds rate to 1-3/4 to 2 percent. This action supports the Committee's view that sustained expansion of economic activity, strong labor market conditions, and inflation near the Committee's symmetric 2 percent objective are the most likely outcomes, but uncertainties about this outlook remain. As the Committee contemplates the future path of the target range for the federal funds rate, it will continue to monitor the implications of incoming information for the economic outlook and will act as appropriate to sustain the expansion, with a strong labor market and inflation near its symmetric 2 percent objective.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its maximum employment objective and its symmetric 2 percent inflation objective. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190918a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate to 1-3/4 to 2 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2019-10-04",
+   "kind": "jobs",
+   "occurred_at": "2019-10-04 12:30:00+00:00",
+   "title": "US jobs report for September 2019: unemployment 3.3%",
+   "detail": "Unemployment was 3.3%, compared with 3.6% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 3.6,
+    "unemployment": 3.3
+   }
+  },
+  {
+   "id": "cpi-2019-10-10",
+   "kind": "cpi",
+   "occurred_at": "2019-10-10 12:30:00+00:00",
+   "title": "US inflation for September 2019: 1.7% year on year",
+   "detail": "The Consumer Price Index rose 1.7% over 12 months, compared with 1.7% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 1.71,
+    "previous": 1.75
+   }
+  },
+  {
+   "id": "fomc-2019-10-11",
+   "kind": "fomc",
+   "occurred_at": "2019-10-11 14:00:00+00:00",
+   "title": "Federal Reserve statement, 11 October 2019 (emergency)",
+   "detail": "These actions are purely technical measures to support the effective implementation of the FOMC's monetary policy, and do not represent a change in the stance of monetary policy. The Committee will continue to monitor money market developments as it assesses the level of reserves most consistent with efficient and effective policy implementation. The Committee stands ready to adjust the details of these plans as necessary to foster efficient and effective implementation of monetary policy.\nIn connection with these plans, the Federal Open Market Committee voted unanimously to authorize and direct the Federal Reserve Bank of New York, until instructed otherwise, to execute transactions in the System Open Market Account in accordance with the following domestic policy directive:\n\"Effective October 15, 2019, the Federal Open Market Committee directs the Desk to undertake open market operations as necessary to maintain the federal funds rate in a target range of 1-3/4 to 2 percent. In light of recent and expected increases in the Federal Reserve's non-reserve liabilities, the Committee directs the Desk to purchase Treasury bills at least into the second quarter of next year to maintain over time ample reserve balances at or above the level that prevailed in early September 2019. The Committee also directs the Desk to conduct term and overnight repurchase agreement operations at least through January of next year to ensure that the supply of reserves remains ample even during periods of sharp increases in non-reserve liabilities, and to mitigate the risk of money market pressures that could adversely affect policy implementation. In addition, the Committee directs the Desk to conduct overnight reverse repurchase operations (and reverse repurchase operations with maturities of more than one day when necessary to accommodate weekend, holiday, or similar trading conventions) at an offering rate of 1.70 percent, in amounts limited only by the value of Treasury securities held outright in the System Open Market Account that are available for such operations and by a per-counterparty limit of $30 billion per day.\nThe Committee directs the Desk to continue rolling over at auction all principal payments from the Federal Reserve's holdings of Treasury securities and to continue reinvesting all principal payments from the Federal Reserve's holdings of agency debt and agency mortgage-backed securities received during each calendar month. Principal payments from agency debt and agency mortgage-backed securities up to $20 billion per month will continue to be reinvested in Treasury securities to roughly match the maturity composition of Treasury securities outstanding; principal payments in excess of $20 billion per month will continue to be reinvested in agency mortgage-backed securities. Small deviations from these amounts for operational reasons are acceptable.\nThe Committee also directs the Desk to engage in dollar roll and coupon swap transactions as necessary to facilitate settlement of the Federal Reserve's agency mortgage-backed securities transactions.\"\nMore information about these plans may be found on the Federal Reserve Bank of New York's website .\nStatement Regarding Treasury Bill Purchases and Repurchase Operations\n20th Street and Constitution Avenue N.W., Washington, DC 20551",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20191011a.htm",
+   "payload": {
+    "decision": null,
+    "scheduled": false
+   }
+  },
+  {
+   "id": "fomc-2019-10-30",
+   "kind": "fomc",
+   "occurred_at": "2019-10-30 18:00:00+00:00",
+   "title": "Federal Reserve statement, 30 October 2019",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. In light of the implications of global developments for the economic outlook as well as muted inflation pressures, the Committee decided to lower the target range for the federal funds rate to 1-1/2 to 1-3/4 percent. This action supports the Committee's view that sustained expansion of economic activity, strong labor market conditions, and inflation near the Committee's symmetric 2 percent objective are the most likely outcomes, but uncertainties about this outlook remain. The Committee will continue to monitor the implications of incoming information for the economic outlook as it assesses the appropriate path of the target range for the federal funds rate.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its maximum employment objective and its symmetric 2 percent inflation objective. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20191030a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate to 1-1/2 to 1-3/4 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2019-11-01",
+   "kind": "jobs",
+   "occurred_at": "2019-11-01 12:30:00+00:00",
+   "title": "US jobs report for October 2019: unemployment 3.3%",
+   "detail": "Unemployment was 3.3%, compared with 3.5% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 3.5,
+    "unemployment": 3.3
+   }
+  },
+  {
+   "id": "cpi-2019-11-13",
+   "kind": "cpi",
+   "occurred_at": "2019-11-13 13:30:00+00:00",
+   "title": "US inflation for October 2019: 1.8% year on year",
+   "detail": "The Consumer Price Index rose 1.8% over 12 months, compared with 1.7% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 1.76,
+    "previous": 1.71
+   }
+  },
+  {
+   "id": "jobs-2019-12-06",
+   "kind": "jobs",
+   "occurred_at": "2019-12-06 13:30:00+00:00",
+   "title": "US jobs report for November 2019: unemployment 3.3%",
+   "detail": "Unemployment was 3.3%, compared with 3.5% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 3.5,
+    "unemployment": 3.3
+   }
+  },
+  {
+   "id": "cpi-2019-12-11",
+   "kind": "cpi",
+   "occurred_at": "2019-12-11 13:30:00+00:00",
+   "title": "US inflation for November 2019: 2.1% year on year",
+   "detail": "The Consumer Price Index rose 2.1% over 12 months, compared with 1.8% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 2.05,
+    "previous": 1.76
+   }
+  },
+  {
+   "id": "fomc-2019-12-11",
+   "kind": "fomc",
+   "occurred_at": "2019-12-11 19:00:00+00:00",
+   "title": "Federal Reserve statement, 11 December 2019",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. The Committee decided to maintain the target range for the federal funds rate at 1\u20111/2 to 1-3/4 percent. The Committee judges that the current stance of monetary policy is appropriate to support sustained expansion of economic activity, strong labor market conditions, and inflation near the Committee's symmetric 2 percent objective. The Committee will continue to monitor the implications of incoming information for the economic outlook, including global developments and muted inflation pressures, as it assesses the appropriate path of the target range for the federal funds rate.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its maximum employment objective and its symmetric 2 percent inflation objective. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20191211a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate at 1\u20111/2 to 1-3/4 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2020-01-10",
+   "kind": "jobs",
+   "occurred_at": "2020-01-10 13:30:00+00:00",
+   "title": "US jobs report for December 2019: unemployment 3.4%",
+   "detail": "Unemployment was 3.4%, compared with 3.7% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 3.7,
+    "unemployment": 3.4
+   }
+  },
+  {
+   "id": "cpi-2020-01-14",
+   "kind": "cpi",
+   "occurred_at": "2020-01-14 13:30:00+00:00",
+   "title": "US inflation for December 2019: 2.3% year on year",
+   "detail": "The Consumer Price Index rose 2.3% over 12 months, compared with 2.1% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 2.29,
+    "previous": 2.05
+   }
+  },
+  {
+   "id": "fomc-2020-01-29",
+   "kind": "fomc",
+   "occurred_at": "2020-01-29 19:00:00+00:00",
+   "title": "Federal Reserve statement, 29 January 2020",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. The Committee decided to maintain the target range for the federal funds rate at 1\u20111/2 to 1-3/4 percent. The Committee judges that the current stance of monetary policy is appropriate to support sustained expansion of economic activity, strong labor market conditions, and inflation returning to the Committee's symmetric 2 percent objective. The Committee will continue to monitor the implications of incoming information for the economic outlook, including global developments and muted inflation pressures, as it assesses the appropriate path of the target range for the federal funds rate.\nIn determining the timing and size of future adjustments to the target range for the federal funds rate, the Committee will assess realized and expected economic conditions relative to its maximum employment objective and its symmetric 2 percent inflation objective. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200129a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate at 1\u20111/2 to 1-3/4 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2020-02-07",
+   "kind": "jobs",
+   "occurred_at": "2020-02-07 13:30:00+00:00",
+   "title": "US jobs report for January 2020: unemployment 4.0%",
+   "detail": "Unemployment was 4.0%, compared with 4.4% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 4.4,
+    "unemployment": 4.0
+   }
+  },
+  {
+   "id": "cpi-2020-02-13",
+   "kind": "cpi",
+   "occurred_at": "2020-02-13 13:30:00+00:00",
+   "title": "US inflation for January 2020: 2.5% year on year",
+   "detail": "The Consumer Price Index rose 2.5% over 12 months, compared with 2.3% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 2.49,
+    "previous": 2.29
+   }
+  },
+  {
+   "id": "fomc-2020-03-03",
+   "kind": "fomc",
+   "occurred_at": "2020-03-03 15:00:00+00:00",
+   "title": "Federal Reserve statement, 03 March 2020 (emergency)",
+   "detail": "For release at 10:00 a.m. EST Share --> --> --> --> --> --> The fundamentals of the U.S. economy remain strong. However, the coronavirus poses evolving risks to economic activity. In light of these risks and in support of achieving its maximum employment and price stability goals, the Federal Open Market Committee decided today to lower the target range for the federal funds rate by 1/2 percentage point, to 1 to 1\u20111/4 percent. The Committee is closely monitoring developments and their implications for the economic outlook and will use its tools and act as appropriate to support the economy.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200303a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate by 1/2 percent",
+    "scheduled": false
+   }
+  },
+  {
+   "id": "jobs-2020-03-06",
+   "kind": "jobs",
+   "occurred_at": "2020-03-06 13:30:00+00:00",
+   "title": "US jobs report for February 2020: unemployment 3.8%",
+   "detail": "Unemployment was 3.8%, compared with 4.1% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 4.1,
+    "unemployment": 3.8
+   }
+  },
+  {
+   "id": "cpi-2020-03-11",
+   "kind": "cpi",
+   "occurred_at": "2020-03-11 12:30:00+00:00",
+   "title": "US inflation for February 2020: 2.3% year on year",
+   "detail": "The Consumer Price Index rose 2.3% over 12 months, compared with 2.5% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 2.33,
+    "previous": 2.49
+   }
+  },
+  {
+   "id": "fomc-2020-03-15",
+   "kind": "fomc",
+   "occurred_at": "2020-03-15 21:00:00+00:00",
+   "title": "Federal Reserve statement, 15 March 2020 (emergency)",
+   "detail": "Consistent with its statutory mandate, the Committee seeks to foster maximum employment and price stability. The effects of the coronavirus will weigh on economic activity in the near term and pose risks to the economic outlook. In light of these developments, the Committee decided to lower the target range for the federal funds rate to 0 to 1/4 percent. The Committee expects to maintain this target range until it is confident that the economy has weathered recent events and is on track to achieve its maximum employment and price stability goals. This action will help support economic activity, strong labor market conditions, and inflation returning to the Committee's symmetric 2 percent objective.\nThe Committee will continue to monitor the implications of incoming information for the economic outlook, including information related to public health, as well as global developments and muted inflation pressures, and will use its tools and act as appropriate to support the economy. In determining the timing and size of future adjustments to the stance of monetary policy, the Committee will assess realized and expected economic conditions relative to its maximum employment objective and its symmetric 2 percent inflation objective. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments.\nThe Federal Reserve is prepared to use its full range of tools to support the flow of credit to households and businesses and thereby promote its maximum employment and price stability goals. To support the smooth functioning of markets for Treasury securities and agency mortgage-backed securities that are central to the flow of credit to households and businesses, over coming months the Committee will increase its holdings of Treasury securities by at least $500 billion and its holdings of agency mortgage-backed securities by at least $200 billion. The Committee will also reinvest all principal payments from the Federal Reserve's holdings of agency debt and agency mortgage-backed securities in agency mortgage-backed securities. In addition, the Open Market Desk has recently expanded its overnight and term repurchase agreement operations. The Committee will continue to closely monitor market conditions and is prepared to adjust its plans as appropriate.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200315a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate to 0 to 1/4 percent",
+    "scheduled": false
+   }
+  },
+  {
+   "id": "fomc-2020-03-23",
+   "kind": "fomc",
+   "occurred_at": "2020-03-23 14:00:00+00:00",
+   "title": "Federal Reserve statement, 23 March 2020 (emergency)",
+   "detail": "The Federal Open Market Committee is taking further actions to support the flow of credit to households and businesses by addressing strains in the markets for Treasury securities and agency mortgage-backed securities. The Federal Reserve will continue to purchase Treasury securities and agency mortgage-backed securities in the amounts needed to support smooth market functioning and effective transmission of monetary policy to broader financial conditions. The Committee will include purchases of agency commercial mortgage-backed securities in its agency mortgage-backed security purchases. In addition, the Open Market Desk will continue to offer large-scale overnight and term repurchase agreement operations. The Committee will continue to closely monitor market conditions, and will assess the appropriate pace of its securities purchases at future meetings.\nVoting (by notation) for the monetary policy action were Jerome H. Powell, Chair; John C. Williams, Vice Chair; Michelle W. Bowman; Lael Brainard; Richard H. Clarida; Patrick Harker; Robert S. Kaplan; Neel Kashkari; Loretta J. Mester; and Randal K. Quarles.\nIn a related set of actions, the Federal Reserve announced additional measures to support the flow of credit to households and businesses. More information can be found on the Federal Reserve Board's website .\nIn connection with these plans, the Committee voted unanimously to authorize and direct the Federal Reserve Bank of New York, until instructed otherwise, to execute transactions in the System Open Market Account in accordance with the following domestic policy directive:\n\"Effective March 23, 2020, the Federal Open Market Committee directs the Desk to undertake open market operations as necessary to maintain the federal funds rate in a target range of 0 to 1/4 percent. The Committee directs the Desk to increase the System Open Market Account holdings of Treasury securities and agency mortgage-backed securities (MBS) in the amounts needed to support the smooth functioning of markets for Treasury securities and agency MBS. The Committee also directs the Desk to include purchases of agency commercial mortgage-backed securities in its agency mortgage-backed security purchases.\nThe Committee also directs the Desk to continue conducting term and overnight repurchase agreement operations to ensure that the supply of reserves remains ample and to support the smooth functioning of short-term U.S. dollar funding markets. In addition, the Committee directs the Desk to conduct overnight reverse repurchase operations (and reverse repurchase operations with maturities of more than one day when necessary to accommodate weekend, holiday, or similar trading conventions) at an offering rate of 0.00 percent, in amounts limited only by the value of Treasury securities held outright in the System Open Market Account that are available for such operations and by a per-counterparty limit of $30 billion per day.\nThe Committee directs the Desk to continue rolling over at auction all principal payments from the Federal Reserve's holdings of Treasury securities and to reinvest all principal payments from the Federal Reserve's holdings of agency debt and agency mortgage-backed securities received during each calendar month in agency mortgage-backed securities. Small deviations from these amounts for operational reasons are acceptable.\nThe Committee also directs the Desk to engage in dollar roll and coupon swap transactions as necessary to facilitate settlement of the Federal Reserve's agency mortgage-backed securities transactions.\"\nMore information regarding open market operations and reinvestments may be found on the Federal Reserve Bank of New York's website .",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200323a.htm",
+   "payload": {
+    "decision": null,
+    "scheduled": false
+   }
+  },
+  {
+   "id": "jobs-2020-04-03",
+   "kind": "jobs",
+   "occurred_at": "2020-04-03 12:30:00+00:00",
+   "title": "US jobs report for March 2020: unemployment 4.5%",
+   "detail": "Unemployment was 4.5%, compared with 3.9% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 3.9,
+    "unemployment": 4.5
+   }
+  },
+  {
+   "id": "cpi-2020-04-10",
+   "kind": "cpi",
+   "occurred_at": "2020-04-10 12:30:00+00:00",
+   "title": "US inflation for March 2020: 1.5% year on year",
+   "detail": "The Consumer Price Index rose 1.5% over 12 months, compared with 2.3% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 1.54,
+    "previous": 2.33
+   }
+  },
+  {
+   "id": "fomc-2020-04-29",
+   "kind": "fomc",
+   "occurred_at": "2020-04-29 18:00:00+00:00",
+   "title": "Federal Reserve statement, 29 April 2020",
+   "detail": "The coronavirus outbreak is causing tremendous human and economic hardship across the United States and around the world. The virus and the measures taken to protect public health are inducing sharp declines in economic activity and a surge in job losses. Weaker demand and significantly lower oil prices are holding down consumer price inflation. The disruptions to economic activity here and abroad have significantly affected financial conditions and have impaired the flow of credit to U.S. households and businesses.\nThe ongoing public health crisis will weigh heavily on economic activity, employment, and inflation in the near term, and poses considerable risks to the economic outlook over the medium term. In light of these developments, the Committee decided to maintain the target range for the federal funds rate at 0 to 1/4 percent. The Committee expects to maintain this target range until it is confident that the economy has weathered recent events and is on track to achieve its maximum employment and price stability goals.\nThe Committee will continue to monitor the implications of incoming information for the economic outlook, including information related to public health, as well as global developments and muted inflation pressures, and will use its tools and act as appropriate to support the economy. In determining the timing and size of future adjustments to the stance of monetary policy, the Committee will assess realized and expected economic conditions relative to its maximum employment objective and its symmetric 2 percent inflation objective. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments.\nTo support the flow of credit to households and businesses, the Federal Reserve will continue to purchase Treasury securities and agency residential and commercial mortgage-backed securities in the amounts needed to support smooth market functioning, thereby fostering effective transmission of monetary policy to broader financial conditions. In addition, the Open Market Desk will continue to offer large-scale overnight and term repurchase agreement operations. The Committee will closely monitor market conditions and is prepared to adjust its plans as appropriate.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200429a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate at 0 to 1/4 percent",
+    "scheduled": true
+   }
+  },
+  {
+   "id": "jobs-2020-05-08",
+   "kind": "jobs",
+   "occurred_at": "2020-05-08 12:30:00+00:00",
+   "title": "US jobs report for April 2020: unemployment 14.4%",
+   "detail": "Unemployment was 14.4%, compared with 3.3% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 3.3,
+    "unemployment": 14.4
+   }
+  },
+  {
+   "id": "cpi-2020-05-12",
+   "kind": "cpi",
+   "occurred_at": "2020-05-12 12:30:00+00:00",
+   "title": "US inflation for April 2020: 0.3% year on year",
+   "detail": "The Consumer Price Index rose 0.3% over 12 months, compared with 1.5% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 0.33,
+    "previous": 1.54
+   }
+  },
+  {
+   "id": "jobs-2020-06-05",
+   "kind": "jobs",
+   "occurred_at": "2020-06-05 12:30:00+00:00",
+   "title": "US jobs report for May 2020: unemployment 13.0%",
+   "detail": "Unemployment was 13.0%, compared with 3.4% a year earlier (not seasonally adjusted). Payroll counts are left out because later revisions would leak in.",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/UNRATENSA",
+   "payload": {
+    "year_ago": 3.4,
+    "unemployment": 13.0
+   }
+  },
+  {
+   "id": "cpi-2020-06-10",
+   "kind": "cpi",
+   "occurred_at": "2020-06-10 12:30:00+00:00",
+   "title": "US inflation for May 2020: 0.1% year on year",
+   "detail": "The Consumer Price Index rose 0.1% over 12 months, compared with 0.3% the month before (not seasonally adjusted).",
+   "source": "BLS via FRED",
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+   "payload": {
+    "yoy": 0.12,
+    "previous": 0.33
+   }
+  },
+  {
+   "id": "fomc-2020-06-10",
+   "kind": "fomc",
+   "occurred_at": "2020-06-10 18:00:00+00:00",
+   "title": "Federal Reserve statement, 10 June 2020",
+   "detail": "The coronavirus outbreak is causing tremendous human and economic hardship across the United States and around the world. The virus and the measures taken to protect public health have induced sharp declines in economic activity and a surge in job losses. Weaker demand and significantly lower oil prices are holding down consumer price inflation. Financial conditions have improved, in part reflecting policy measures to support the economy and the flow of credit to U.S. households and businesses.\nThe ongoing public health crisis will weigh heavily on economic activity, employment, and inflation in the near term, and poses considerable risks to the economic outlook over the medium term. In light of these developments, the Committee decided to maintain the target range for the federal funds rate at 0 to 1/4 percent. The Committee expects to maintain this target range until it is confident that the economy has weathered recent events and is on track to achieve its maximum employment and price stability goals.\nThe Committee will continue to monitor the implications of incoming information for the economic outlook, including information related to public health, as well as global developments and muted inflation pressures, and will use its tools and act as appropriate to support the economy. In determining the timing and size of future adjustments to the stance of monetary policy, the Committee will assess realized and expected economic conditions relative to its maximum employment objective and its symmetric 2 percent inflation objective. This assessment will take into account a wide range of information, including measures of labor market conditions, indicators of inflation pressures and inflation expectations, and readings on financial and international developments.\nTo support the flow of credit to households and businesses, over coming months the Federal Reserve will increase its holdings of Treasury securities and agency residential and commercial mortgage-backed securities at least at the current pace to sustain smooth market functioning, thereby fostering effective transmission of monetary policy to broader financial conditions. In addition, the Open Market Desk will continue to offer large-scale overnight and term repurchase agreement operations. The Committee will closely monitor developments and is prepared to adjust its plans as appropriate.",
+   "source": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200610a.htm",
+   "payload": {
+    "decision": "target range for the federal funds rate at 0 to 1/4 percent",
+    "scheduled": true
+   }
+  }
+ ],
+ "calendar": [
+  {
+   "kind": "jobs",
+   "release_at": "2016-01-08 13:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2016-01-20 13:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2016-01-27 19:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2016-02-05 13:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2016-02-19 13:30:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2016-03-04 13:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2016-03-16 12:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2016-03-16 18:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2016-04-01 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2016-04-14 12:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2016-04-27 18:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2016-05-06 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2016-05-17 12:30:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2016-06-03 12:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2016-06-15 18:00:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2016-06-16 12:30:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2016-07-08 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2016-07-15 12:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2016-07-27 18:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2016-08-05 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2016-08-16 12:30:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2016-09-02 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2016-09-16 12:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2016-09-21 18:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2016-10-07 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2016-10-18 12:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2016-11-02 18:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2016-11-04 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2016-11-17 13:30:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2016-12-02 13:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2016-12-14 19:00:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2016-12-15 13:30:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2017-01-06 13:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2017-01-18 13:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2017-02-01 19:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2017-02-03 13:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2017-02-15 13:30:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2017-03-10 13:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2017-03-15 12:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2017-03-15 18:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2017-04-07 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2017-04-14 12:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2017-05-03 18:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2017-05-05 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2017-05-12 12:30:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2017-06-02 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2017-06-14 12:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2017-06-14 18:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2017-07-07 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2017-07-14 12:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2017-07-26 18:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2017-08-04 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2017-08-11 12:30:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2017-09-01 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2017-09-14 12:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2017-09-20 18:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2017-10-06 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2017-10-13 12:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2017-11-01 18:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2017-11-03 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2017-11-15 13:30:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2017-12-08 13:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2017-12-13 13:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2017-12-13 19:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2018-01-05 13:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2018-01-12 13:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2018-01-31 19:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2018-02-02 13:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2018-02-14 13:30:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2018-03-09 13:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2018-03-13 12:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2018-03-21 18:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2018-04-06 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2018-04-11 12:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2018-05-02 18:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2018-05-04 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2018-05-10 12:30:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2018-06-01 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2018-06-12 12:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2018-06-13 18:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2018-07-06 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2018-07-12 12:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2018-08-01 18:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2018-08-03 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2018-08-10 12:30:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2018-09-07 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2018-09-13 12:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2018-09-26 18:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2018-10-05 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2018-10-11 12:30:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2018-11-02 12:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2018-11-08 19:00:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2018-11-14 13:30:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2018-12-07 13:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2018-12-12 13:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2018-12-19 19:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2019-01-04 13:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2019-01-11 13:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2019-01-30 19:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2019-02-01 13:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2019-02-13 13:30:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2019-03-08 13:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2019-03-12 12:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2019-03-20 18:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2019-04-05 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2019-04-10 12:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2019-05-01 18:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2019-05-03 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2019-05-10 12:30:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2019-06-07 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2019-06-12 12:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2019-06-19 18:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2019-07-05 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2019-07-11 12:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2019-07-31 18:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2019-08-02 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2019-08-13 12:30:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2019-09-06 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2019-09-12 12:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2019-09-18 18:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2019-10-04 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2019-10-10 12:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2019-10-30 18:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2019-11-01 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2019-11-13 13:30:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2019-12-06 13:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2019-12-11 13:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2019-12-11 19:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2020-01-10 13:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2020-01-14 13:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2020-01-29 19:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2020-02-07 13:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2020-02-13 13:30:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2020-03-06 13:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2020-03-11 12:30:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2020-04-03 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2020-04-10 12:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2020-04-29 18:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2020-05-08 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2020-05-12 12:30:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2020-06-05 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2020-06-10 12:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2020-06-10 18:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2020-07-02 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2020-07-14 12:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2020-07-29 18:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2020-08-07 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2020-08-12 12:30:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2020-09-04 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2020-09-11 12:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2020-09-16 18:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2020-10-02 12:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2020-10-13 12:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2020-11-05 19:00:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2020-11-06 13:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2020-11-12 13:30:00+00:00"
+  },
+  {
+   "kind": "jobs",
+   "release_at": "2020-12-04 13:30:00+00:00"
+  },
+  {
+   "kind": "cpi",
+   "release_at": "2020-12-10 13:30:00+00:00"
+  },
+  {
+   "kind": "fomc",
+   "release_at": "2020-12-16 19:00:00+00:00"
+  }
+ ]
+}
