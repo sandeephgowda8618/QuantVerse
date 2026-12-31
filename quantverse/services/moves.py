@@ -164,8 +164,8 @@ def report(ticker: str, requested: date | None = None) -> MovesReport:
         findings.append(Finding(
             id="moves.parts", value=pct[biggest], unit="points", evidence=[price_source.id],
             lean="up" if pct[biggest] > 0 else "down",
-            text=f"Most of it came from {label[biggest]}: market {pct['market']:+.2f}, sector {pct['sector']:+.2f}, "
-                 f"{ticker} itself {pct['own']:+.2f} points."))
+            text=f"Most of it came from {label[biggest]}: of the {pct['total']:+.2f}%, the market accounts for {pct['market']:+.2f} points, "
+                 f"its sector for {pct['sector']:+.2f} and {ticker} itself for {pct['own']:+.2f}."))
     if causes:
         top = causes[0]
         findings.append(Finding(id="moves.cause", evidence=[top.evidence_id], value=top.score, unit="score",

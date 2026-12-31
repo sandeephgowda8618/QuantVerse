@@ -311,3 +311,23 @@ def test_the_day_is_known_even_when_the_lead_names_none(monkeypatch, first, day)
     assert lookups(team.ask("How did IWM do that day?", today=END, last=before))[0] == f"explain_move(day={day}, ticker=IWM)"
     own = team.ask("And QQQ?", today=END, last=before)                            # QQQ's own, which then becomes "that day"
     assert f"explain_move(day={own.topic.found}, ticker=IWM)" in lookups(team.ask("How did IWM do that day?", today=END, last=own))
+
+
+PARTS = {"F1": facts.Fact(text="AMD, 24 June 2016: AMD fell 6.33%, 1.0 times a normal day.", evidence=[], finding="moves.total"),
+         "F2": facts.Fact(text="AMD, 24 June 2016: Most of it came from the whole market: of the -6.33%, the market accounts for -8.87 points, "
+                               "its sector for +1.23 and AMD itself for +1.31.", evidence=[], finding="moves.parts")}
+SPY_TOO = facts.Fact(text="Comparing daily return on 24 June 2016: SPY was higher at -3.59%, against -6.33% for AMD.", evidence=[], agent="compare")
+
+
+@pytest.mark.parametrize("text, fine", [
+    ("AMD fell 6.33%, and the market fell more.", False), ("AMD rose further than its sector.", False),
+    ("AMD fell 6.33%, and its sector was down more.", False),
+    ("The market fell -8.87 points.", False), ("AMD itself rose by 1.31 points.", False), ("Its sector gained 1.23.", False),
+    ("AMD fell 6.33%, about a normal day's move.", True), ("AMD fell more than a normal day.", True),
+    ("The market accounts for -8.87 points of the 6.33% fall.", True), ("Most of the fall came from the whole market.", True)])
+def test_right_numbers_in_a_wrong_claim_are_caught(text, fine):
+    assert (facts.problem(text, ["F1", "F2"], PARTS) is None) is fine
+
+
+def test_a_measured_comparison_may_be_stated():
+    assert facts.problem("AMD fell more than the market.", ["F3"], PARTS | {"F3": SPY_TOO}) is None

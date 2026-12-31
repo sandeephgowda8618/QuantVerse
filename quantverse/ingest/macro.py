@@ -81,8 +81,8 @@ def _jobs() -> tuple[list[dict], list[dict]]:
         change = "" if year_ago is None else f", compared with {year_ago:.1f}% a year earlier"
         events.append(dict(
             id=f"jobs-{day}", kind="jobs", ticker=None, occurred_at=at,
-            title=f"US jobs report for {month:%B %Y}: unemployment {now:.1f}%",
-            detail=f"Unemployment was {now:.1f}%{change} (not seasonally adjusted). "
+            title=f"US jobs report for {month:%B %Y}: unemployment {now:.1f}% (not seasonally adjusted)",
+            detail=f"Unemployment was {now:.1f}%{change}, before seasonal adjustment. The headline rate is adjusted, and revised later. "
                    "Payroll counts are left out because later revisions would leak in.",
             source="BLS via FRED", url="https://fred.stlouisfed.org/series/UNRATENSA",
             payload=dict(unemployment=now, year_ago=year_ago)))

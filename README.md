@@ -101,7 +101,7 @@ on a different model that can send a draft back. It is off by default because of
 ### Does adding agents help?
 
 130 questions with answers taken straight from the database by SQL. Half were used while building. These are the scores on
-the other half, run once:
+the other half, which was not used for tuning:
 
 | Version | Correct, of 65 | Multi-step, of 9 | Typical time |
 |---|---|---|---|
@@ -113,6 +113,7 @@ the other half, run once:
 
 - Better tools gave most of the gain, and the lead solved the questions that need two steps. The larger teams land
   within one question of it, which is noise, and take three to five times as long. So the default is the small one.
+- The default was scored again after a later change to how it words a move's breakdown: 59 again, with 6 of 9 multi-step.
 - While building, the skeptic objected to 29 of 56 drafts, mostly wrongly.
 - The questions are templated, so real ones will be harder. A gap of one or two questions means nothing.
 - Grading is strict and by code. Three of the default's six misses are arguable, such as answering "Apple fell 50%?" with

@@ -77,6 +77,25 @@ ADVICE = re.compile(r"\b((you|investors) should|(i|we) (would )?(recommend|sugge
                     r"\b(good|great|bad) (buy|investment)\b|\bconsider (buying|selling|shorting)\b", re.I)
 
 
+_MOVED = r"\b(?:fell|rose|moved|dropped|gained|lost|declined|climbed|jumped|sank|(?:was|were) (?:up|down))\b"
+_MOVED_MORE = re.compile(rf"{_MOVED} (?:by )?(?:even |much |slightly |far )?(?:more|less|further|harder)\b"
+                         r"(?! than (?:\d|an? |half|twice|(?:its )?(?:own )?(?:normal|usual)))", re.I)
+_MOVED_BY = re.compile(rf"{_MOVED} (?:by )?(?:only |just |about )?[-+−]?(\d+(?:\.\d+)?)", re.I)
+
+
+def misread(text: str, facts: dict[str, Fact]) -> str | None:
+    """Claims whose numbers can all be right while the statement is not."""
+    if _MOVED_MORE.search(text):
+        compared = [f.text for f in facts.values() if f.agent == "compare" and "return" in f.text]
+        if not compared or (re.search(r"\bmarket\b", text, re.I) and not any("SPY" in c for c in compared)):
+            return f'"{text}" says which moved more, but no fact compares them. Leave that out.'
+    parts = {n for f in facts.values() if f.finding == "moves.parts" for n in numbers(f.text)}
+    parts -= {n for f in facts.values() if f.finding != "moves.parts" for n in numbers(f.text)}
+    if any(float(n) in parts for n in _MOVED_BY.findall(text)):
+        return f'"{text}" reads a share of the move as a move of its own. Write "the market accounts for ... points of it".'
+    return None
+
+
 def problem(text: str, cites: list[str], facts: dict[str, Fact], also_allowed: str = "") -> str | None:
     """Why a sentence can't be trusted, or None if it holds up."""
     unknown = [c for c in cites if c not in facts]
@@ -86,6 +105,8 @@ def problem(text: str, cites: list[str], facts: dict[str, Fact], also_allowed: s
         return f'"{text}" mentions fact ids or "facts". Write for the reader and put ids only in cites.'
     if ADVICE.search(text):
         return f'"{text}" gives trading advice.'
+    if wrong := misread(text, facts):
+        return wrong
     allowed = numbers(" ".join(facts[c].text for c in cites)) | numbers(also_allowed)
     made_up = [n for n in numbers(text) if not any(abs(n - a) < 1e-9 for a in allowed)]
     if made_up:
