@@ -249,3 +249,65 @@ def test_the_full_team_can_be_asked_for(api, monkeypatch):
     assert "planner" not in seen
     api.post("/v1/ask", json={"question": "Why did SPY fall?", "day": "2020-03-16", "full_team": True})
     assert "planner" in seen and "specialist" in seen
+
+
+# Follow-ups lean on what the last answer was about
+
+def lookups(answer):
+    return [s.detail.split(":")[0] for s in answer.trace if s.action == "lookup"]
+
+
+@pytest.fixture
+def lead(monkeypatch):
+    """A lead that always picks the crash."""
+    monkeypatch.setattr(settings, "lead_model", "lead")
+    script(monkeypatch, lead=[{"wanted": "x", "day": "2020-03-16", "agent": "moves"} for _ in range(9)])
+
+
+END = date(2020, 6, 30)
+OWN = "biggest_moves(end=2020-06-30, start=2020-01-01, ticker=IWM)"
+
+
+@pytest.mark.parametrize("first, follow, same_day", [
+    ("How did QQQ do on SPY's worst day of 2020?", "And what about IWM?", True),
+    ("On SPY's worst day of 2020, how did QQQ do?", "And IWM?", True),
+    ("How did QQQ do when SPY fell the most in 2020?", "And IWM?", True),
+    ("What was SPY's worst day of 2020?", "And what about IWM?", False),         # IWM's own worst day
+    ("What was SPY's worst day of 2020?", "How did IWM do that day?", True),
+    ("How did SPY and QQQ do on their worst days of 2020?", "And IWM?", False),
+    ("How did QQQ do on SPY's worst day of 2020?", "What was IWM's worst day?", False)])
+def test_a_follow_up_knows_which_day_is_meant(lead, first, follow, same_day):
+    before = team.ask(first, today=END)
+    assert before.topic.found == CRASH
+    after = lookups(team.ask(follow, today=END, last=before))
+    assert after and all("ticker=IWM" in x for x in after)
+    assert (OWN in after) is not same_day
+    if same_day:
+        assert "explain_move(day=2020-03-16, ticker=IWM)" in after
+
+
+def test_the_day_lasts_through_a_conversation(lead):
+    a = team.ask("How did QQQ do on SPY's worst day of 2020?", today=END)
+    b = team.ask("And IWM?", today=END, last=a)
+    c = team.ask("How risky was it?", today=END, last=b)
+    assert "on 16 March 2020" in b.subject and "risk_day(day=2020-03-16, ticker=IWM)" in lookups(c)
+    assert not any("QQQ" in x or "SPY" in x for x in lookups(c))                  # only what the last question was about
+    d = team.ask("What about its best day?", today=END, last=c)
+    assert OWN in lookups(d)                                                      # and the year is still known
+    e = team.ask("And on 12 March 2020?", today=END, last=c)
+    assert lookups(e) and all("2020-03-12" in x for x in lookups(e))
+
+
+def test_follow_ups_to_older_answers_still_work(monkeypatch):
+    script(monkeypatch)
+    old = team.ask("Why did SPY fall on 16 March 2020?", today=END).model_copy(update={"topic": None})
+    assert all("day=2020-03-16, ticker=QQQ" in x for x in lookups(team.ask("And QQQ?", today=END, last=old)))
+
+
+@pytest.mark.parametrize("first, day", [("What was SPY's worst day of 2020?", "2020-03-16"), ("What was SPY's best day of 2020?", "2020-03-24")])
+def test_the_day_is_known_even_when_the_lead_names_none(monkeypatch, first, day):
+    script(monkeypatch)
+    before = team.ask(first, today=END)
+    assert lookups(team.ask("How did IWM do that day?", today=END, last=before))[0] == f"explain_move(day={day}, ticker=IWM)"
+    own = team.ask("And QQQ?", today=END, last=before)                            # QQQ's own, which then becomes "that day"
+    assert f"explain_move(day={own.topic.found}, ticker=IWM)" in lookups(team.ask("How did IWM do that day?", today=END, last=own))

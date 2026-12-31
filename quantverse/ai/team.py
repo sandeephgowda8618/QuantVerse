@@ -100,13 +100,15 @@ class TeamAnswer(BaseModel):
     note: str | None
     rejected: int
     trace: list[Step]
+    topic: understand.Topic | None = None      # what a follow-up can lean on; missing from older answers
 
 
 class State(TypedDict, total=False):
     question: str
     tickers: list[str]
     today: date
-    context: str                       # the earlier question, when this one follows on from it
+    context: str                       # the earlier question and what carries over, when this one follows on from it
+    found_day: date | None             # the day the lead sent the team to
     spans: list[tuple[date | None, date]]
     quarters: list[date]
     setup: Setup
@@ -153,6 +155,8 @@ def by_rule(question: str, tickers: list[str], spans: Spans, quarters: list[date
     """A sound plan without a model: matching specialists, for every ticker and day mentioned."""
     lowered = question.lower()
     picked = [a for a, pattern in KEYWORDS.items() if re.search(pattern, lowered)] or ["moves", "risk"]
+    if "moves" not in picked and any(s for s, _ in spans) and re.search(r"\b(best|worst|biggest|largest) (day|session)\b", lowered):
+        picked = ["moves", *picked]
     if quarters:
         picked = ["research"]
     elif "options" in picked and re.search(r"implied|\bputs?\b|\bcalls?\b", lowered):
@@ -361,7 +365,8 @@ def lead(state: State) -> State:
             for t in tickers]                          # lookups are cheap, so cover every ticker the question names
     except (ollama.Unavailable, ValueError, KeyError, TypeError) as e:
         return {"tasks": [], "trace": step("lead", "skip", str(e))}
-    return {"tasks": tasks, "trace": step("lead", "assign" if tasks else "decide", _describe(tasks) or "no single day to look up", reply, settings.lead_model)}
+    return {"tasks": tasks, "found_day": tasks[0].day if tasks else None,
+            "trace": step("lead", "assign" if tasks else "decide", _describe(tasks) or "no single day to look up", reply, settings.lead_model)}
 
 
 def after_lead(state: State):
@@ -518,21 +523,21 @@ WANTS_ADVICE = re.compile(r"\b(should|shall|can|do) (i|we)\b.*\b(buy|sell|short|
                           r"\btell me to (buy|sell)\b", re.I)
 
 
-def stream(question: str, ticker: str | None = None, today: date | None = None, history: list[str] | None = None,
+def stream(question: str, ticker: str | None = None, today: date | None = None, last: TeamAnswer | None = None,
            setup: Setup | None = None) -> Iterator[Step | TeamAnswer]:
-    """Yield each step as it happens, then the answer. `history` holds earlier questions, oldest first."""
-    tickers, spans = understand.tickers(question)[:3], understand.spans(question)
-    quarters, context, last = understand.dates(question)[1], "", history[-1] if history else None
-    if last and not (tickers and (spans or quarters)):  # "And what about AMD?" keeps whatever it doesn't replace
-        context = last
-        tickers = tickers or understand.tickers(last)[:3]
-        spans = spans or understand.spans(last)
-        quarters = quarters or understand.dates(last)[1]
-    if not tickers and ticker:
-        tickers = [ticker]
+    """Yield each step as it happens, then the answer. `last` is the answer before, in the same conversation."""
+    about, follows = understand.topic(question, last and (last.topic or understand.topic(last.subject)[0]))
+    if not about.tickers and ticker:
+        about.tickers = [ticker]
+    tickers, quarters = about.tickers, about.quarters
+    spans = [(None, about.found)] if about.found else about.spans
     if not tickers:
         raise NotAvailable("Name a covered ticker or company in the question, such as SPY or Nvidia.")
     replay = Replay.at(tickers[0], today)
+    names = ", ".join(NAMES[t] if t in universe.STOCKS else t for t in tickers)
+    when = " and ".join(f"from {say(s)} to {say(min(d, replay.day))}" if s else f"on {say(d)}" for s, d in spans)
+    ends = "".join(f" for the quarter ended {say(q)}" for q in quarters)
+    context = f"{last.subject} Now about {names}{f' {when}' if when else ''}{ends}" if follows else ""
     state: State = {}
     for kind, chunk in FLOW.stream(
             {"question": question, "tickers": tickers, "today": replay.day, "context": context, "spans": spans,
@@ -542,14 +547,24 @@ def stream(question: str, ticker: str | None = None, today: date | None = None, 
             yield chunk
         else:
             state = chunk
-    names = ", ".join(NAMES[t] if t in universe.STOCKS else t for t in tickers)
-    when = " and ".join(f"from {say(s)} to {say(min(d, replay.day))}" if s else f"on {say(d)}" for s, d in spans)
-    ends = "".join(f" for the quarter ended {say(q)}" for q in quarters)
-    subject = f"{question} ({' '.join(x for x in (context, 'Now about', names, when) if x)}{ends})" if context else question
-    yield _finish(state, question, subject, tickers, replay)
+    # Only a question about a biggest or worst day hangs on the day that was found.
+    peak = understand.PEAK.search(f"{context} {question}")
+    if peak and (day := _peak_day(state, tickers, understand.way(question, context)) or state.get("found_day")):
+        about.found, about.shared = day, understand.on_one_peak(question, about)
+    yield _finish(state, question, f"{question} ({context})" if context else question, about, replay)
 
 
-def _finish(state: State, question: str, subject: str, tickers: list[str], replay: Replay) -> TeamAnswer:
+def _peak_day(state: State, tickers: list[str], way: str | None) -> date | None:
+    """The biggest fall or rise as the lookup measured it, which needs no model to notice it."""
+    if len(tickers) != 1 or not way:
+        return None
+    for fact in state.get("facts", {}).values():
+        if fact.text.startswith(f"{tickers[0]}'s biggest one-day {way} ") and " was on " in fact.text:
+            return understand.dates(fact.text.split(" was on ")[-1])[0][0]
+    return None
+
+
+def _finish(state: State, question: str, subject: str, about: understand.Topic, replay: Replay) -> TeamAnswer:
     sentences, facts, note, mode = state.get("sentences", []), state.get("facts", {}), state.get("note"), "ai"
     short, answered = state.get("short", ""), state.get("answered", False)
     if not sentences and facts:
@@ -562,13 +577,13 @@ def _finish(state: State, question: str, subject: str, tickers: list[str], repla
         note = f"{NO_ADVICE} {note or ''}".strip()
     used = {e for s in sentences for e in s.evidence}
     listed = {e.id: e for f in facts.values() for e in f.evidence}
-    return TeamAnswer(question=question, subject=subject, ticker=tickers[0], day=replay.day, mode=mode, answered=answered, short=short,
+    return TeamAnswer(question=question, subject=subject, ticker=about.tickers[0], day=replay.day, mode=mode, answered=answered, short=short,
                       sentences=sentences, evidence=[listed[k] for k in listed if k in used],
                       missing=list(dict.fromkeys(state.get("missing", []))), note=note, rejected=state.get("rejected", 0),
-                      trace=state.get("trace", []))
+                      trace=state.get("trace", []), topic=about)
 
 
-def ask(question: str, ticker: str | None = None, today: date | None = None, history: list[str] | None = None,
+def ask(question: str, ticker: str | None = None, today: date | None = None, last: TeamAnswer | None = None,
         setup: Setup | None = None) -> TeamAnswer:
-    *_, answer = stream(question, ticker, today, history, setup)
+    *_, answer = stream(question, ticker, today, last, setup)
     return answer

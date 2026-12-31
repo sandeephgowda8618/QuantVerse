@@ -1348,6 +1348,29 @@ export interface components {
             rejected: number;
             /** Trace */
             trace: components["schemas"]["Step"][];
+            topic?: components["schemas"]["Topic"] | null;
+        };
+        /**
+         * Topic
+         * @description What a question was about, so the next one can leave parts of it out.
+         */
+        Topic: {
+            /** Tickers */
+            tickers: string[];
+            /** Spans */
+            spans: [
+                string | null,
+                string
+            ][];
+            /** Quarters */
+            quarters: string[];
+            /** Found */
+            found?: string | null;
+            /**
+             * Shared
+             * @default false
+             */
+            shared: boolean;
         };
         /** Upcoming */
         Upcoming: {

@@ -28,15 +28,15 @@ class Saved(BaseModel):
 
 def stream(question: str, ticker: str | None = None, day: date | None = None, conversation: UUID | None = None,
            setup: team.Setup | None = None, user: UUID | None = None) -> Iterator[team.Step | Saved]:
-    rows = db.query("SELECT question, context, answer->>'day' AS day FROM answers WHERE conversation = %s "
-                    "AND user_id IS NOT DISTINCT FROM %s ORDER BY created_at", (conversation, user)) if conversation else []
+    rows = db.query("SELECT answer FROM answers WHERE conversation = %s "
+                    "AND user_id IS NOT DISTINCT FROM %s ORDER BY created_at DESC LIMIT 1", (conversation, user)) if conversation else []
     if conversation and not rows:
         raise NotAvailable("There is no stored conversation with that id.")
-    # `context` already folds in what earlier follow-ups kept, so the last row is enough.
-    history = [rows[-1]["context"]] if rows else []
-    day = day or (date.fromisoformat(rows[-1]["day"]) if rows else None)
+    # An answer already holds what earlier follow-ups kept, so the last one is enough.
+    last = team.TeamAnswer(**rows[0]["answer"]) if rows else None
+    day = day or (last.day if last else None)
     conversation = conversation or uuid4()
-    for item in team.stream(question, ticker, day, history, setup):
+    for item in team.stream(question, ticker, day, last, setup):
         if isinstance(item, team.Step):
             yield item
             continue
