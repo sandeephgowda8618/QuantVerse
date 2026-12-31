@@ -171,7 +171,6 @@ grafana_data/
 # DOCKER & CONTAINERS
 # ===================================
 docker-compose.override.yml
-.dockerignore
 
 # ===================================
 # NODE.JS / FRONTEND
@@ -387,3 +386,9 @@ site/
 .venv/
 
 !quantverse/evaluate/questions.json
+
+# The web app needs files the rules above would hide
+!frontend/public/
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/tsconfig.json

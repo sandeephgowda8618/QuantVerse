@@ -24,10 +24,12 @@ Needs Docker, Python 3.12 and, for AI wording, [Ollama](https://ollama.com). No 
 docker compose up -d db
 python3.12 -m venv .venv && .venv/bin/pip install -e '.[dev]'
 .venv/bin/python -m quantverse load --sample    # index ETFs through the 2020 crash, in seconds
-.venv/bin/python -m quantverse serve            # http://127.0.0.1:8000/docs
+(cd frontend && npm ci && npm run build)        # the web app, needs Node 22 or later
+.venv/bin/python -m quantverse serve            # http://127.0.0.1:8000, API docs at /docs
 ```
 
-Try `/v1/day/SPY?day=2020-03-16`.
+Try `/moves?t=SPY&day=2020-03-16`, or `/v1/day/SPY?day=2020-03-16` for the data behind it. With Docker,
+`docker compose up -d --build` builds and serves everything.
 
 For everything (50 tickers, 2007 to today, options 2008 to 2025):
 
@@ -52,6 +54,8 @@ Yahoo, SEC EDGAR, FRED, Federal Reserve, GDELT      option chains (53.4M rows, P
      options · moves · gaps · risk · brief  ->  Ask (LangGraph + Ollama)
                              |
               FastAPI, and a worker with a Postgres job queue
+                             |
+                    web app (React, TypeScript)
 ```
 
 - `quantverse/replay.py` is the only way services read market data, and it stops at the replay day's 4 pm close.
@@ -59,6 +63,24 @@ Yahoo, SEC EDGAR, FRED, Federal Reserve, GDELT      option chains (53.4M rows, P
 - `quantverse/ingest/` loads data, `services/` holds the services, `ai/` search and Ask, `evaluate/` the checks below.
 - `quantverse/worker.py` refreshes the data, checks it and writes the brief. Jobs are claimed for a limited time, so one
   whose worker dies is picked up again.
+
+- `frontend/` is the web app: a page per service, the brief, and Ask with its steps shown live. Its types come from the API
+  (`npm run types`), and the landing page's examples are recorded from real answers (`npm run examples`). The replay day and
+  ticker live in the address, so any view can be shared with someone who has an account. `npm run dev` serves it on port 5173 while you edit.
+
+## Accounts
+
+The landing page is public. Everything else needs an account, which anyone who can reach the server can create; set
+`ALLOW_SIGNUP=false` in `.env` once yours exists to stop that. One guard in `api/accounts.py` covers every `/v1` address
+except a short public list, and a test calls each endpoint as a stranger.
+
+- Passwords are stored as salted scrypt hashes. Eight wrong ones in 15 minutes pause sign-in for that email and address.
+- A session is a random token in an HttpOnly, SameSite cookie. The database keeps only its hash, so signing out, changing
+  the password or deleting the account ends it on the server.
+- Saved questions belong to whoever asked them. Nobody else can read, continue or delete them.
+- The app sends no email, so addresses are not verified. For a forgotten password, run
+  `.venv/bin/python -m quantverse password you@example.com` on the server.
+- Behind a proxy that handles https, set `COOKIE_SECURE=true`.
 
 ## How Ask works
 

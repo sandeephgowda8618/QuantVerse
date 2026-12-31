@@ -126,3 +126,34 @@ CREATE TABLE IF NOT EXISTS briefs (
     day     date PRIMARY KEY,
     result  jsonb NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS users (
+    id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    email       text NOT NULL UNIQUE CHECK (email = lower(email)),
+    name        text NOT NULL,
+    password    text NOT NULL,                 -- scrypt, never the password itself
+    settings    jsonb NOT NULL DEFAULT '{}',
+    created_at  timestamptz NOT NULL DEFAULT now()
+);
+
+-- Only a hash of each session's token is kept, so a copy of this table signs nobody in.
+CREATE TABLE IF NOT EXISTS sessions (
+    id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    token       bytea NOT NULL UNIQUE,
+    user_id     uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+    agent       text NOT NULL DEFAULT '',
+    created_at  timestamptz NOT NULL DEFAULT now(),
+    seen_at     timestamptz NOT NULL DEFAULT now(),
+    expires_at  timestamptz NOT NULL
+);
+CREATE INDEX IF NOT EXISTS sessions_user ON sessions (user_id);
+
+CREATE TABLE IF NOT EXISTS sign_in_failures (
+    key  text NOT NULL,
+    at   timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS sign_in_failures_key ON sign_in_failures (key, at);
+
+-- Answers from before there were accounts have no owner, and nobody can open them through the API.
+ALTER TABLE answers ADD COLUMN IF NOT EXISTS user_id uuid REFERENCES users ON DELETE CASCADE;
+CREATE INDEX IF NOT EXISTS answers_user ON answers (user_id, created_at DESC);

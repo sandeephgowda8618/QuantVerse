@@ -1,5 +1,6 @@
 """Tests run against real Postgres in a throwaway database holding only the shipped sample."""
 import os
+from uuid import uuid4
 
 import psycopg
 import pytest
@@ -33,3 +34,13 @@ def sample_database(tmp_path_factory):
 def no_ollama(monkeypatch):
     """Tests never depend on a local model. Those that need one supply their own."""
     monkeypatch.setattr(settings, "ollama_url", "http://127.0.0.1:9")
+
+
+@pytest.fixture(scope="session")
+def signed_in():
+    """Signs a test client in as a new user."""
+    def go(client, name="Test"):
+        r = client.post("/v1/auth/signup", json={"email": f"{uuid4().hex}@example.com", "name": name, "password": "correct horse"})
+        assert r.status_code == 200, r.text
+        return client
+    return go

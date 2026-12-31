@@ -66,7 +66,8 @@ def upsert(table: str, rows: Sequence[dict], key: Sequence[str], update: bool = 
 
 
 def create_schema() -> None:
-    execute_script(Path(__file__).with_name("schema.sql").read_text())
+    # The API and the worker may both start with an old schema; the lock makes them take turns.
+    execute_script("SELECT pg_advisory_xact_lock(720431);\n" + Path(__file__).with_name("schema.sql").read_text())
 
 
 def execute_script(sql: str) -> None:

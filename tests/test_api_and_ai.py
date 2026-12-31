@@ -12,9 +12,9 @@ FACTS = {"F1": Fact(text="SPY fell 10.94%, 6.1 times a normal day.", evidence=SO
 
 
 @pytest.fixture(scope="module")
-def api():
+def api(signed_in):
     with TestClient(app) as client:
-        yield client
+        yield signed_in(client)
 
 
 @pytest.mark.parametrize("path", ["day/SPY", "options/SPY", "moves/spy", "gaps/IWM", "risk/QQQ", "moves/SPY/recent"])
@@ -37,7 +37,7 @@ def test_out_of_range_offers_a_date(api):
 
 
 def test_system_endpoints(api):
-    assert api.get("/v1/health").json() == {"database": True, "ai": {"running": False, "llm": False, "embeddings": False, "team": False}}
+    assert api.get("/v1/health").json() == {"database": True, "signup": True, "ai": {"running": False, "llm": False, "embeddings": False, "team": False}}
     assert api.get("/v1/coverage").json()["prices"] > 3000
     assert len(api.get("/v1/assets").json()) == 50
 
@@ -76,3 +76,23 @@ def test_sentence_check(text, cites, ok):
     ("How will the S&P open?", "SPY"), ("Did home sales matter?", None), ("general mood", None)])
 def test_finding_the_ticker(question, ticker):
     assert understand.tickers(question)[:1] == ([ticker] if ticker else [])
+
+
+def test_the_web_app_is_served_beside_the_api(tmp_path, monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from quantverse.api import app as api
+    web = tmp_path / "dist"
+    (web / "assets").mkdir(parents=True)
+    (web / "index.html").write_text("the app")
+    (web / "assets" / "a.js").write_text("code")
+    (tmp_path / "secret").write_text("secret")
+    monkeypatch.setattr(api, "WEB", web)
+    client = TestClient(api.app)
+    assert client.get("/").text == client.get("/moves").text == "the app"
+    assert "immutable" in client.get("/assets/a.js").headers["cache-control"]
+    for path in ("/v1/nothing", "/assets/gone.js", "/%2e%2e/secret", "/..%2fsecret"):
+        assert client.get(path).text != "secret"
+    assert client.get("/v1/nothing").status_code == 401 and client.get("/assets/gone.js").status_code == 404
+    monkeypatch.setattr(api, "WEB", tmp_path / "missing")
+    assert client.get("/").status_code == 404

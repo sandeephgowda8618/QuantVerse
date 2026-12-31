@@ -3,17 +3,19 @@ import logging
 from contextlib import asynccontextmanager
 from datetime import date, datetime
 from itertools import chain
+from pathlib import Path
 from typing import Annotated
 from uuid import UUID
 
 import psycopg
-from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from psycopg_pool import PoolTimeout
 from pydantic import BaseModel, Field
 
-from .. import db, ingest, universe
+from .. import accounts, db, ingest, universe
 from ..ai import conversations, ollama, retrieval, team
 from ..config import settings
 from ..ingest import filings, news
@@ -22,22 +24,29 @@ from ..services import brief as briefs
 from ..services import day as days
 from ..services import gaps, moves, options, risk
 from ..services.report import Evidence, event_evidence
+from .accounts import Me, guard, router
 
 log = logging.getLogger(__name__)
+WEB = Path(__file__).parents[2] / "frontend" / "dist"
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    try:
+        await run_in_threadpool(db.create_schema)      # adds what a newer version needs; changes nothing otherwise
+    except (psycopg.OperationalError, PoolTimeout) as e:
+        log.error("starting without a database: %s", e)
     yield
     if db.pool.cache_info().currsize:
         db.pool().close()
         db.pool.cache_clear()
 
 
-app = FastAPI(title="QuantVerse", version="2.0.0", lifespan=lifespan,
+app = FastAPI(title="QuantVerse", version="2.0.0", lifespan=lifespan, dependencies=[Depends(guard)],
               description="Replayable market intelligence. Pick a ticker and a past trading day; "
                           "every answer uses only what was public by that day's close.")
 app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_methods=["GET", "POST"], allow_headers=["*"])
+app.include_router(router)
 
 
 class Problem(BaseModel):
@@ -48,6 +57,11 @@ class Problem(BaseModel):
 @app.exception_handler(NotAvailable)
 def not_available(_: Request, e: NotAvailable) -> JSONResponse:
     return JSONResponse(Problem(reason=e.reason, nearest_date=e.nearest_date).model_dump(mode="json"), 404)
+
+
+@app.exception_handler(accounts.Refused)
+def refused(_: Request, e: accounts.Refused) -> JSONResponse:
+    return JSONResponse({"reason": e.reason}, e.status)
 
 
 @app.exception_handler(psycopg.OperationalError)
@@ -114,6 +128,7 @@ class Coverage(BaseModel):
 
 class Health(BaseModel):
     database: bool
+    signup: bool
     ai: dict[str, bool]
 
 
@@ -150,7 +165,7 @@ def health() -> Health:
         ok = True
     except (psycopg.OperationalError, PoolTimeout):
         ok = False
-    return Health(database=ok, ai=ollama.status())
+    return Health(database=ok, signup=settings.allow_signup, ai=ollama.status())
 
 
 @app.get("/v1/assets", tags=["system"])
@@ -222,16 +237,16 @@ def risk_report(ticker: str, day: Day = None) -> risk.RiskReport:
 
 @app.post("/v1/ask", tags=["ai"], responses=MISSING,
           description="Ask in plain words. The answer includes its evidence and every step taken. Send `conversation` to follow up.")
-def ask(body: Question) -> conversations.Saved:
+def ask(body: Question, user: Me) -> conversations.Saved:
     return conversations.ask(body.question, known(body.ticker) if body.ticker else None, body.day, body.conversation,
-                             team.FULL if body.full_team else None)
+                             team.FULL if body.full_team else None, user.id)
 
 
 @app.post("/v1/ask/stream", tags=["ai"], responses=MISSING, response_class=StreamingResponse,
           description="The same, as server-sent events: a `step` as each agent finishes something, then one `answer`.")
-def ask_stream(body: Question) -> StreamingResponse:
+def ask_stream(body: Question, user: Me) -> StreamingResponse:
     items = conversations.stream(body.question, known(body.ticker) if body.ticker else None, body.day, body.conversation,
-                                 team.FULL if body.full_team else None)
+                                 team.FULL if body.full_team else None, user.id)
     first = next(items)                                # so a bad question is a normal 404, not a broken stream
 
     def events():
@@ -245,8 +260,13 @@ def ask_stream(body: Question) -> StreamingResponse:
 
 
 @app.get("/v1/conversations/{conversation}", tags=["ai"], responses=MISSING)
-def conversation(conversation: UUID) -> list[conversations.Saved]:
-    return conversations.read(conversation)
+def conversation(conversation: UUID, user: Me) -> list[conversations.Saved]:
+    return conversations.read(conversation, user.id)
+
+
+@app.delete("/v1/conversations/{conversation}", tags=["ai"], responses=MISSING, status_code=204)
+def forget(conversation: UUID, user: Me) -> None:
+    conversations.remove(conversation, user.id)
 
 
 @app.get("/v1/search", tags=["ai"], responses=MISSING)
@@ -284,3 +304,17 @@ def load_news(ticker: str, day: Day = None) -> NewsLoaded:
     except Exception as e:
         raise HTTPException(502, f"Headlines could not be fetched: {e}") from e
     return NewsLoaded(ticker=ticker, day=replay.day, saved=saved)
+
+
+@app.get("/{path:path}", include_in_schema=False)
+def web(path: str) -> FileResponse:
+    """The built web app, if there is one. Its pages are routes inside one document, so unknown paths get that document."""
+    file = (WEB / path).resolve()
+    if path.startswith("v1/") or not (WEB / "index.html").is_file():
+        raise HTTPException(404, "Not found")
+    if file.is_file() and file.is_relative_to(WEB.resolve()):
+        built = path.startswith("assets/")             # these names change with their content
+        return FileResponse(file, headers={"Cache-Control": "public, max-age=31536000, immutable" if built else "no-cache"})
+    if "." in Path(path).name:
+        raise HTTPException(404, "Not found")
+    return FileResponse(WEB / "index.html", headers={"Cache-Control": "no-cache"})

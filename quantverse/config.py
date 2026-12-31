@@ -21,6 +21,8 @@ class Settings(BaseSettings):
     alpaca_api_key: str = ""
     alpaca_secret_key: str = ""
     sec_contact: str = ""
+    allow_signup: bool = True                    # off: only existing accounts can sign in
+    cookie_secure: bool = False                  # on when served over https behind a proxy
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
 
     @property

@@ -215,9 +215,9 @@ def test_reading_the_question(question, tickers, spans, quarters):
 # The API
 
 @pytest.fixture(scope="module")
-def api():
+def api(signed_in):
     with TestClient(app) as client:
-        yield client
+        yield signed_in(client)
 
 
 def test_follow_up_keeps_the_subject(api, monkeypatch):
