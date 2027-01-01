@@ -56,6 +56,11 @@ ollama pull qwen3:4b && ollama pull qwen2.5:7b  # optional: only for the full ag
 
 ## How it fits together
 
+<table>
+<tr><td width="50%" valign="top"><a href="docs/design/system.png"><img src="docs/design/system.png" alt="The whole system: web app, API and worker, services and Ask, replay, data, sources"></a></td><td width="50%" valign="top"><a href="docs/design/ask.png"><img src="docs/design/ask.png" alt="How Ask works: plan, look up, lead, write, fact check, answer"></a></td></tr>
+<tr><td width="50%" valign="top"><a href="docs/design/database.png"><img src="docs/design/database.png" alt="The 14 database tables and how they link"></a></td><td width="50%" valign="top"><a href="docs/design/results.png"><img src="docs/design/results.png" alt="Test results: 31, 53, 59, 58 and 60 correct out of 65"></a></td></tr>
+</table>
+
 ```
 Yahoo, SEC EDGAR, FRED, Federal Reserve, GDELT      option chains (53.4M rows, Parquet)
                   \                                   /  DuckDB
