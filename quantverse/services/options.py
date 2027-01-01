@@ -13,6 +13,8 @@ from ..replay import NotAvailable, Replay
 from .report import Evidence, Finding, Report, ordinal
 
 YEAR = 252
+ENOUGH = 81  # the day itself and the 80 before it
+HOLE = 15    # a longer break, in days, starts the history again
 UNUSUAL = 95  # a day is unusual when its volume beats this share of the past year
 METRICS = {
     "activity": ("Options volume against its 20-day average", "x"),
@@ -123,7 +125,7 @@ def _number(x: float) -> float | None:
 def unbroken(daily: pd.DataFrame) -> pd.DataFrame:
     """The latest run of days without a long hole, so "unusual" never compares across missing months."""
     days = pd.Series(pd.to_datetime(daily.index), daily.index)
-    holes = days.diff() > pd.Timedelta(days=15)
+    holes = days.diff() > pd.Timedelta(days=HOLE)
     return daily[holes.cumsum() == holes.sum()] if len(daily) else daily
 
 
@@ -199,7 +201,7 @@ def report(ticker: str, requested: date | None = None) -> OptionsReport:
     history = table.join(daily[["call_volume", "put_volume"]]).tail(YEAR)
     return OptionsReport(
         service="options", ticker=ticker, requested=replay.requested, day=replay.day, known_until=replay.cutoff,
-        headline=(f"{ticker} options volume was {volume}, {lean}.{extremes}" if len(table) >= 81 else
+        headline=(f"{ticker} options volume was {volume}, {lean}.{extremes}" if len(table) >= ENOUGH else
                   f"{ticker} has {len(table)} of the 80 days of options history needed to say what is unusual."),
         findings=findings, evidence=[source], unusual=unusual, metrics=metrics, contracts=contracts,
         history=[HistoryPoint(date=d, call_volume=r.call_volume, put_volume=r.put_volume, iv_30=_number(r.iv_30),

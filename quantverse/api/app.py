@@ -170,13 +170,21 @@ def health() -> Health:
 
 @app.get("/v1/assets", tags=["system"])
 def assets() -> list[Asset]:
+    """The covered tickers. `options_last_day` is the latest day with enough unbroken options history to judge."""
     return db.query("""
         SELECT a.ticker, a.name, a.kind, a.sector_etf, p.lo AS first_day, p.hi AS last_day,
                o.lo AS options_first_day, o.hi AS options_last_day
         FROM assets a
         LEFT JOIN (SELECT ticker, min(date) lo, max(date) hi FROM prices GROUP BY 1) p USING (ticker)
-        LEFT JOIN (SELECT ticker, min(date) lo, max(date) hi FROM options_daily GROUP BY 1) o USING (ticker)
-        ORDER BY array_position(ARRAY['index_etf','stock','sector_etf'], a.kind), a.ticker""")
+        LEFT JOIN (
+            SELECT ticker, min(date) lo, max(date) FILTER (WHERE place >= %(enough)s) hi FROM (
+                SELECT ticker, date, row_number() OVER (PARTITION BY ticker, run ORDER BY date) AS place FROM (
+                    SELECT ticker, date, count(*) FILTER (WHERE hole) OVER (PARTITION BY ticker ORDER BY date) AS run FROM (
+                        SELECT ticker, date, date - lag(date) OVER (PARTITION BY ticker ORDER BY date) > %(hole)s AS hole
+                        FROM options_daily) a) b) c
+            GROUP BY 1) o USING (ticker)
+        ORDER BY array_position(ARRAY['index_etf','stock','sector_etf'], a.kind), a.ticker""",
+                    {"enough": options.ENOUGH, "hole": options.HOLE})
 
 
 @app.get("/v1/coverage", tags=["system"])

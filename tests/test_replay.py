@@ -4,6 +4,7 @@ from datetime import date, datetime
 import pytest
 
 from quantverse import db
+from quantverse.api.app import assets
 from quantverse.market_calendar import NEW_YORK, is_session, market_day, next_session
 from quantverse.replay import NotAvailable, Replay
 from quantverse.services.day import SERVICES
@@ -59,3 +60,16 @@ def test_calendar_matches_real_sessions():
 def test_news_after_the_close_belongs_to_the_next_session():
     assert market_day(datetime(2020, 3, 13, 15, 59, tzinfo=NEW_YORK)) == date(2020, 3, 13)
     assert market_day(datetime(2020, 3, 13, 16, 1, tzinfo=NEW_YORK)) == date(2020, 3, 16)
+
+
+def test_a_first_snapshot_is_not_the_latest_readable_options_day():
+    """One new day after a long hole has nothing to be compared with, so pages must not open on it."""
+    before = {a["ticker"]: a["options_last_day"] for a in assets()}
+    with pytest.raises(Undo), db.connection() as conn, conn.transaction():
+        for ticker in ("SPY", "AAPL"):
+            conn.execute("INSERT INTO options_daily (ticker, date, call_volume, put_volume, call_oi, put_oi) "
+                         "VALUES (%s, '2026-12-31', 1, 1, 1, 1)", (ticker,))
+        after = {a["ticker"]: a["options_last_day"] for a in assets()}
+        raise Undo
+    assert before["SPY"] == date(2020, 6, 30) and before["AAPL"] is None
+    assert after == before
