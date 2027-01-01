@@ -85,16 +85,7 @@ Yahoo, SEC EDGAR, FRED, Federal Reserve, GDELT      option chains (53.4M rows, P
   (`npm run types`), and the landing page's examples are recorded from real answers (`npm run examples`). The replay day and
   ticker live in the address, so any view can be shared with someone who has an account. `npm run dev` serves it on port 5173 while you edit.
 
-### The original design
-
-QuantVerse began as a four-person team project called uRISK. These diagrams show that first version. The rebuild replaced
-ChromaDB with pgvector, the command line with the web app, and the seven parallel agents with the flow described below.
-
-<table>
-<tr><td width="50%" valign="top"><a href="docs/original/architecture.png"><img src="docs/original/architecture.png" alt="End-to-end architecture"></a><br>End-to-end architecture</td><td width="50%" valign="top"><a href="docs/original/langgraph.png"><img src="docs/original/langgraph.png" alt="LangGraph agents"></a><br>LangGraph agents</td></tr>
-<tr><td width="50%" valign="top"><a href="docs/original/database.png"><img src="docs/original/database.png" alt="Database tables"></a><br>Database tables</td><td width="50%" valign="top"><a href="docs/original/db-rag-agent.png"><img src="docs/original/db-rag-agent.png" alt="Database search agent"></a><br>Database search agent</td></tr>
-<tr><td width="50%" valign="top"><a href="docs/original/validation.png"><img src="docs/original/validation.png" alt="Validation"></a><br>Validation</td></tr>
-</table>
+QuantVerse began as a four-person team project called uRISK, and was rebuilt from there.
 
 ## Accounts
 
