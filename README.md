@@ -1,4 +1,10 @@
-<p align="center"><img src="Videos/ribbon.png" width="380" alt="The landing page's ribbon of ticker names and price changes, tied in a loose knot"></p>
+![The QuantVerse landing page: See why the price moved](Videos/landing.png)
+
+<details><summary>See the whole landing page</summary>
+
+![Every section of the landing page, from the worked example to the sources](Videos/landing-full.png)
+
+</details>
 
 # QuantVerse
 
