@@ -105,7 +105,7 @@ export function Candles({ label, height, header, ...drawing }: Drawing & { label
   redraw.current = () => {
     if (!canvas.current) return;
     const i = paint(canvas.current, drawing, cursor.current, focus === null ? null : Math.min(focus, n - 1));
-    if (i >= 0 && read.current) { const r = readout(drawing.data, i); read.current.textContent = r.text; read.current.style.color = r.up ? '#08764F' : '#C4213A'; }
+    if (i >= 0 && read.current) { const r = readout(drawing.data, i); read.current.textContent = r.text; read.current.style.color = r.up ? 'var(--up-text)' : 'var(--down-text)'; }
   };
   useEffect(() => redraw.current());
   useEffect(() => {
