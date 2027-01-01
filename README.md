@@ -1,3 +1,5 @@
+<p align="center"><img src="Videos/ribbon.png" width="380" alt="The landing page's ribbon of ticker names and price changes, tied in a loose knot"></p>
+
 # QuantVerse
 
 Replayable market intelligence. Pick a ticker and any past trading day, and four services tell you what was going on,
