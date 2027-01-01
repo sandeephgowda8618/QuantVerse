@@ -3,6 +3,10 @@
 Replayable market intelligence. Pick a ticker and any past trading day, and four services tell you what was going on,
 using only what was public by that day's close.
 
+[![The morning brief for 25 May 2023](Videos/brief.jpg)](Videos/QuantVerse-walkthrough-small.mp4)
+
+[Watch the two-minute walkthrough](Videos/QuantVerse-walkthrough-small.mp4) (no sound).
+
 | Service | Question it answers |
 |---|---|
 | Options Flow | Is today's options activity unusual, and which way does it lean? |
