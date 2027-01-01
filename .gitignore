@@ -141,6 +141,7 @@ datasets/
 !**/seed_*.sql
 !**/sample_*.json
 !**/test_*.csv
+!sample/**
 
 # Financial data backups
 backups/
@@ -170,7 +171,6 @@ grafana_data/
 # DOCKER & CONTAINERS
 # ===================================
 docker-compose.override.yml
-.dockerignore
 
 # ===================================
 # NODE.JS / FRONTEND
@@ -382,3 +382,13 @@ site/
 *_demo_results_*.json
 *_test_output.log
 *_validation_report.*
+
+.venv/
+
+!quantverse/evaluate/questions.json
+
+# The web app needs files the rules above would hide
+!frontend/public/
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/tsconfig.json

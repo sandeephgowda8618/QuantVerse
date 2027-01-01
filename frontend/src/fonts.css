@@ -1,0 +1,17 @@
+/* Technor — via fontshare */
+@font-face {
+  font-family: 'Technor';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/fonts/technor-200-900-normal-7ff0a34b.woff2') format('woff2');
+}
+
+/* Supreme — via fontshare */
+@font-face {
+  font-family: 'Supreme';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('/fonts/supreme-100-800-normal-cfd6dc96.woff2') format('woff2');
+}

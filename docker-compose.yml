@@ -1,0 +1,33 @@
+x-app: &app
+  build: .
+  image: quantverse
+  depends_on:
+    db: { condition: service_healthy }
+  environment:
+    DATABASE_URL: postgresql://quantverse:quantverse@db:5432/quantverse
+    OLLAMA_URL: http://host.docker.internal:11434
+  extra_hosts: ["host.docker.internal:host-gateway"]
+  volumes: ["./data:/app/data"]
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: quantverse
+      POSTGRES_PASSWORD: quantverse
+      POSTGRES_DB: quantverse
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quantverse"]
+      interval: 3s
+      retries: 20
+  api:
+    <<: *app
+    ports: ["127.0.0.1:8000:8000"]
+  worker:                      # refreshes the data after each session
+    <<: *app
+    command: ["python", "-m", "quantverse", "worker"]
+    restart: unless-stopped
+volumes:
+  pgdata:
+    name: quantverse_pg
